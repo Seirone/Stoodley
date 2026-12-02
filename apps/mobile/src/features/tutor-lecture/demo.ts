@@ -333,7 +333,7 @@ export const demoLectureBundle: MaterialBundle = {
 
 export const demoVideoBundle: MaterialBundle = {
   material: {
-    ...material(DEMO_VIDEO_ID, DEMO_BIO_ID, 'video', 'The Krebs Cycle in 9 Minutes', { duration_seconds: 552, source_url: 'https://www.youtube.com/watch?v=k9cX2mQ1xYz' }),
+    ...material(DEMO_VIDEO_ID, DEMO_BIO_ID, 'video', 'The Krebs Cycle in 9 Minutes', { duration_seconds: 552, source_url: 'https://www.youtube.com/watch?v=jNQXAC9IVRw' }),
     transcript: [],
   },
   course: { id: DEMO_BIO_ID, name: 'Biology 101', color: 'green' },
