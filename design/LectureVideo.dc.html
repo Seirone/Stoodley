@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lecture note taker and video summarizer</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.sec{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#E9E0FF;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;gap:32px}
+.hdr{display:flex;align-items:center;gap:16px}
+.st{font:800 36px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0;color:#2B1270}
+.sd{margin:4px 0 0;color:#5F5880;font-size:16px}
+.rw{display:flex;gap:56px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.cpt{font-size:15px;font-weight:700;color:#5F5880;margin:0}
+.ph{width:410px;height:864px;box-sizing:border-box;padding:10px;border-radius:60px;background:#D7C9FB;box-shadow:inset 0 0 0 2px #EDE6FF,0 30px 60px rgba(74,31,184,.18)}
+.sc{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:linear-gradient(180deg,#ECE3FF 0%,#F8F5FF 34%,#FFFFFF 100%)}
+.isl{position:absolute;top:11px;left:135px;width:120px;height:34px;border-radius:20px;background:#120A2E;z-index:9}
+.bd{position:absolute;top:0;left:0;right:0;bottom:0;padding:62px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.h1{font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.h2{font:800 17px/1.3 'Plus Jakarta Sans',sans-serif;margin:0;color:#1F1147}
+.p{margin:0;font-size:14px;line-height:1.55;color:#4A4468}
+.sm{font-size:12px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(74,31,184,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;width:100%;flex:none}
+.btn2{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;width:100%;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.on{background:#3D1A9E;color:#fff;border-color:#3D1A9E}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5F5880;margin:0}
+.wv{display:flex;align-items:center;justify-content:center;gap:4px;height:70px}
+.wv span{width:5px;border-radius:5px;background:#8B45F5}
+.tr{display:flex;gap:10px;font-size:14px;line-height:1.5}
+.ts{font-size:12px;font-weight:800;color:#6E6790;flex:none;width:40px;padding-top:2px}
+.bm{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#6B4600;background:#FFF0C7;border-radius:999px;padding:5px 10px}
+.src{flex:1;border-radius:20px;padding:14px;background:#fff;border:1.5px solid #EEE7FF;display:flex;flex-direction:column;gap:8px;font-family:inherit;text-align:left;color:#1F1147}
+.att{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #F0EAFF}
+.ft{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex:none}
+.ck{width:24px;height:24px;border-radius:8px;background:#3D1A9E;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.tabs{display:flex;gap:4px;background:#EFE9FF;border-radius:999px;padding:4px}
+.tabs button{flex:1;height:38px;border:0;border-radius:999px;background:transparent;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#5F5880}
+.tabs .s{background:#fff;color:#2B1270;box-shadow:0 1px 4px rgba(31,17,71,.12)}
+.nh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#2B1270}
+.tsb{font-size:11px;font-weight:800;color:#3D1A9E;background:#F1EBFF;border-radius:999px;padding:3px 8px}
+.bul{display:flex;gap:10px;font-size:13px;line-height:1.55;color:#2B2550}
+.bul::before{content:"";width:6px;height:6px;border-radius:999px;background:#8B45F5;flex:none;margin-top:7px}
+.trow{display:flex;gap:12px;padding:12px 0;border-top:1px solid #F0EAFF}
+.tbtn{font-size:12px;font-weight:800;color:#fff;background:#3D1A9E;border-radius:10px;padding:5px 8px;height:fit-content;flex:none;border:0}
+</style>
+</helmet>
+<div class="sec" style="width: 2402px; height: 1110px">
+<div class="hdr">
+<dc-import name="Mascot" size="64" hint-size="64px,64px"></dc-import>
+<div><h1 class="st">Lecture note taker &amp; video summarizer</h1><p class="sd">Record live or add recordings after class; paste a YouTube link and get timestamped notes.</p></div>
+</div>
+<div class="rw">
+
+<div class="col"><p class="cpt">35 · Live recording</p>
+<div class="ph"><div class="sc" style="background: linear-gradient(180deg,#2A1170 0%,#3D1A9E 46%,#F8F5FF 46%)"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><button class="ib" style="background: rgba(255,255,255,.14); border: 0; color: #fff" aria-label="Minimise"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><span class="r" style="gap: 8px; color: #fff; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.14); padding: 8px 14px; border-radius: 999px"><span style="width: 9px; height: 9px; border-radius: 999px; background: #FF5A6E"></span>REC · Calculus I</span><button class="ib" style="background: rgba(255,255,255,.14); border: 0; color: #fff" aria-label="Recording settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></button></div>
+<div style="text-align: center; color: #fff"><div style="font-size: 13px; font-weight: 700; color: #D9CCFF">Lecture 14 – Related Rates</div><div style="font: 800 48px/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: .02em">32:14</div></div>
+<div class="wv"><span style="height: 14px; opacity: .5"></span><span style="height: 26px; opacity: .6"></span><span style="height: 40px; background: #C9A9FF"></span><span style="height: 22px; background: #C9A9FF"></span><span style="height: 54px; background: #fff"></span><span style="height: 36px; background: #fff"></span><span style="height: 62px; background: #fff"></span><span style="height: 44px; background: #fff"></span><span style="height: 28px; background: #fff"></span><span style="height: 50px; background: #fff"></span><span style="height: 34px; background: #C9A9FF"></span><span style="height: 46px; background: #C9A9FF"></span><span style="height: 20px; background: #C9A9FF"></span><span style="height: 30px; opacity: .6"></span><span style="height: 16px; opacity: .5"></span><span style="height: 24px; opacity: .5"></span></div>
+<div class="card" style="flex: 1; display: flex; flex-direction: column; gap: 12px; overflow: hidden; margin-top: 18px">
+<div class="sb"><b style="font-size: 15px">Live transcript</b><span class="r sm" style="gap: 6px; font-weight: 700; color: #0F7048"><span style="width: 7px; height: 7px; border-radius: 999px; background: #157A53"></span>Listening</span></div>
+<div class="tr"><span class="ts">31:02</span><span style="color: #6E6790">So the ladder slides away from the wall at 2 feet per second…</span></div>
+<div class="tr"><span class="ts">31:20</span><span style="color: #3E3863">We want dy/dt when the base is 6 feet from the wall. First, write the relationship: x² + y² = 100.</span></div>
+<div class="bm" style="align-self: flex-start"><svg class="i" style="width: 14px; height: 14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>31:44 · "This will be on the exam"</div>
+<div class="tr"><span class="ts">32:05</span><span style="font-weight: 600">Now differentiate both sides with respect to t: 2x dx/dt + 2y dy/dt = 0<span style="display: inline-block; width: 2px; height: 16px; background: #3D1A9E; vertical-align: middle; margin-left: 2px"></span></span></div>
+</div>
+<div class="sb" style="padding: 0 6px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button class="ib" style="width: 56px; height: 56px; background: #FFF0C7; border: 0; color: #6B4600" aria-label="Add bookmark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg></button><span class="sm" style="font-weight: 700">Bookmark · 2</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button class="ib" style="width: 76px; height: 76px; background: #fff; border: 4px solid #3D1A9E; color: #3D1A9E" aria-label="Pause recording"><svg class="i" style="width: 26px; height: 26px; fill: currentColor; stroke: none" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"></path></svg></button><span class="sm" style="font-weight: 700">Pause</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><button class="ib" style="width: 56px; height: 56px; background: #D23B3B; border: 0; color: #fff" aria-label="Stop and save"><svg class="i" style="fill: currentColor; stroke: none" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg></button><span class="sm" style="font-weight: 700">Stop &amp; save</span></div>
+</div>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">36 · Import recording (after class)</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><p class="h2">Add a lecture</p><span style="width: 44px"></span></div>
+<p class="p">Missed recording live? Add the audio, video, slides or meeting link afterwards.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button class="src"><span style="color: #C02B2B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg></span><b style="font-size: 14px">Audio recording</b><span class="sm">m4a, mp3, wav</span></button>
+<button class="src"><span style="color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"></path></svg></span><b style="font-size: 14px">Video file</b><span class="sm">mp4, mov</span></button>
+<button class="src"><span style="color: #B8452B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"></path></svg></span><b style="font-size: 14px">Lecture slides</b><span class="sm">PDF, PPTX</span></button>
+<button class="src"><span style="color: #157A53"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg></span><b style="font-size: 14px">Meeting recording</b><span class="sm">Paste a share link</span></button>
+</div>
+<div class="card" style="padding: 4px 16px">
+<div class="att" style="border-top: 0"><span class="ft" style="background: #FDE4E4; color: #C02B2B">M4A</span><div style="flex: 1"><b style="font-size: 14px">Lecture 14.m4a</b><div class="sm">52:10 · 48 MB</div></div><span class="ck"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></div>
+<div class="att"><span class="ft" style="background: #FFE9DC; color: #B8452B">PDF</span><div style="flex: 1"><b style="font-size: 14px">Week 7 – Related Rates.pdf</b><div class="sm">22 slides</div></div><span class="ck"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="lec-t" style="font-size: 13px; font-weight: 700; color: #2B1270">Lecture title</label><input id="lec-t" style="height: 52px; border-radius: 16px; border: 1.5px solid #E2D8FB; background: #fff; padding: 0 16px; font: 500 15px 'Plus Jakarta Sans', sans-serif; color: #1F1147" value="Lecture 14 – Related Rates"></div>
+<p class="lbl">Turn it into</p>
+<div class="wrap"><span class="chip on">Notes</span><span class="chip on">Flashcards</span><span class="chip on">Quiz</span><span class="chip">Podcast</span></div>
+<div style="flex: 1"></div>
+<button class="btn">Process lecture · Calculus I</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">37 · Lecture results</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><button class="ib" style="background: #3D1A9E; color: #fff; border: 0" aria-label="Play recording"><svg class="i" style="fill: currentColor; stroke: none" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button></div>
+<div><span class="sm" style="font-weight: 700">Calculus I · Dec 1 · 52 min</span><h2 class="h1" style="font-size: 24px; margin-top: 2px">Lecture 14 – Related Rates</h2></div>
+<div class="tabs"><button>Transcript</button><button class="s">Notes</button><button>Cards · 24</button><button>Quiz</button></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div class="nh">1. The method<span class="tsb">04:12</span></div>
+<div class="bul">Write an equation relating the changing quantities.</div>
+<div class="bul">Differentiate both sides with respect to time t.</div>
+<div class="bul">Substitute known values <b>after</b> differentiating.</div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div class="nh">2. Sliding ladder example<span class="tsb">28:40</span></div>
+<div style="background: #F6F2FF; border-radius: 14px; padding: 10px 12px; font: 700 14px/1.6 'Plus Jakarta Sans', sans-serif; color: #2B1270">x² + y² = 100<br>2x·dx/dt + 2y·dy/dt = 0<br>dy/dt = −(6·2)/8 = −1.5 ft/s</div>
+<div class="bm" style="align-self: flex-start"><svg class="i" style="width: 14px; height: 14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>31:44 · Exam hint from Prof. Okafor</div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 10px">
+<div class="nh">3. Expanding circle<span class="tsb">38:05</span></div>
+<div class="bul">dA/dt = 2πr · dr/dt</div>
+</div>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">38 · Video · paste link / upload</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><p class="h2">Summarize a video</p><span style="width: 44px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="yt" style="font-size: 13px; font-weight: 700; color: #2B1270">YouTube link</label>
+<div class="r" style="gap: 8px; height: 56px; border-radius: 999px; border: 2px solid #8B45F5; background: #fff; padding: 0 6px 0 16px; box-shadow: 0 0 0 4px rgba(139,69,245,.12)"><svg class="i" style="color: #6E6790" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg><input id="yt" style="flex: 1; min-width: 0; border: 0; outline: 0; font: 500 14px 'Plus Jakarta Sans', sans-serif; color: #1F1147; background: transparent" value="youtube.com/watch?v=k9cX2mQ"><span class="chip on" style="height: 42px">Paste</span></div></div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="height: 170px; background: #1F1147; position: relative; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; left: 18px; top: 18px; right: 18px; font: 800 22px/1.2 'Plus Jakarta Sans', sans-serif; color: #fff">THE KREBS<br>CYCLE</div>
+<div style="position: absolute; right: 20px; bottom: 16px; width: 70px; height: 70px; border-radius: 999px; border: 6px solid #F5B81C; border-right-color: #8B45F5; border-bottom-color: #4FC48F"></div>
+<span style="width: 58px; height: 58px; border-radius: 999px; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; color: #1F1147"><svg class="i" style="fill: currentColor; stroke: none; width: 24px; height: 24px" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="position: absolute; left: 12px; bottom: 10px; font-size: 11px; font-weight: 800; color: #fff; background: rgba(0,0,0,.6); padding: 3px 7px; border-radius: 6px">9:12</span>
+</div>
+<div style="padding: 12px 14px"><b style="font-size: 15px">The Krebs Cycle in 9 Minutes</b><div class="sm">Science Simplified · 1.2M views</div></div>
+</div>
+<div class="or r" style="gap: 12px; color: #6E6790; font-size: 13px; font-weight: 600"><span style="flex: 1; height: 1px; background: #E2D8FB"></span>or<span style="flex: 1; height: 1px; background: #E2D8FB"></span></div>
+<button class="btn2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"></path></svg>Upload video or recorded lecture</button>
+<div class="sb"><span style="font-size: 14px; font-weight: 700">Save to</span><span class="chip"><span style="width: 10px; height: 10px; border-radius: 999px; background: #157A53"></span>Biology 101</span></div>
+<div class="wrap"><span class="chip on">Timestamped notes</span><span class="chip on">Key takeaways</span><span class="chip">Flashcards</span></div>
+<div style="flex: 1"></div>
+<button class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Summarize video</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">39 · Video summary with timestamps</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 12px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><p class="h2">Video summary</p><button class="ib" aria-label="More options"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button></div>
+<div style="height: 150px; border-radius: 22px; background: #1F1147; position: relative; overflow: hidden; flex: none">
+<div style="position: absolute; left: 16px; top: 16px; font: 800 18px/1.2 'Plus Jakarta Sans', sans-serif; color: #fff">THE KREBS<br>CYCLE</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,.45)"><svg class="i" style="color: #fff; fill: currentColor; stroke: none; width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><div style="flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.3)"><div style="width: 26%; height: 4px; border-radius: 4px; background: #F5B81C"></div></div><span style="color: #fff; font-size: 11px; font-weight: 700">2:24 / 9:12</span></div>
+</div>
+<div><b style="font-size: 16px">The Krebs Cycle in 9 Minutes</b><div class="sm">Saved to Biology 101 · 6 sections</div></div>
+<div class="card" style="background: #F6F2FF; border-color: #E8DEFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+<div class="r" style="gap: 8px"><dc-import name="Mascot" size="26" hint-size="26px,26px"></dc-import><b style="font-size: 13px">TL;DR</b></div>
+<span style="font-size: 13px; line-height: 1.5; color: #3E3863">Acetyl-CoA joins oxaloacetate to form citrate, which is oxidised step by step, releasing 2 CO₂ and loading NADH and FADH₂ for the ETC.</span>
+</div>
+<div class="card" style="padding: 0 14px; flex: 1; overflow: hidden">
+<div class="trow" style="border-top: 0"><button class="tbtn">0:00</button><div><b style="font-size: 14px">Why the cycle matters</b><div class="sm" style="line-height: 1.5">Links glycolysis to the electron transport chain.</div></div></div>
+<div class="trow"><button class="tbtn">0:48</button><div><b style="font-size: 14px">Acetyl-CoA enters</b><div class="sm" style="line-height: 1.5">Pyruvate loses CO₂ and becomes a 2-carbon unit.</div></div></div>
+<div class="trow"><button class="tbtn" style="background: #F5B81C; color: #2A0F5C">2:15</button><div><b style="font-size: 14px">Citrate formation</b><div class="sm" style="line-height: 1.5">2C + 4C oxaloacetate → 6C citrate. Now playing.</div></div></div>
+<div class="trow"><button class="tbtn">4:30</button><div><b style="font-size: 14px">NADH &amp; FADH₂ loading</b><div class="sm" style="line-height: 1.5">3 NADH and 1 FADH₂ per turn.</div></div></div>
+<div class="trow"><button class="tbtn">8:20</button><div><b style="font-size: 14px">Recap</b></div></div>
+</div>
+</div></div></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2402,"height":1110}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

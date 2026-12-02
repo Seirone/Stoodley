@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiz and written test</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.sec{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#E9E0FF;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;gap:32px}
+.hdr{display:flex;align-items:center;gap:16px}
+.st{font:800 36px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0;color:#2B1270}
+.sd{margin:4px 0 0;color:#5F5880;font-size:16px}
+.rw{display:flex;gap:56px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.cpt{font-size:15px;font-weight:700;color:#5F5880;margin:0}
+.ph{width:410px;height:864px;box-sizing:border-box;padding:10px;border-radius:60px;background:#D7C9FB;box-shadow:inset 0 0 0 2px #EDE6FF,0 30px 60px rgba(74,31,184,.18)}
+.sc{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:linear-gradient(180deg,#ECE3FF 0%,#F8F5FF 34%,#FFFFFF 100%)}
+.isl{position:absolute;top:11px;left:135px;width:120px;height:34px;border-radius:20px;background:#120A2E;z-index:9}
+.bd{position:absolute;top:0;left:0;right:0;bottom:0;padding:62px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.h1{font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.h2{font:800 17px/1.3 'Plus Jakarta Sans',sans-serif;margin:0;color:#1F1147}
+.p{margin:0;font-size:14px;line-height:1.55;color:#4A4468}
+.sm{font-size:12px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(74,31,184,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;width:100%;flex:none}
+.btn2{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;width:100%;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.on{background:#3D1A9E;color:#fff;border-color:#3D1A9E}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.bar{height:8px;border-radius:8px;background:#EDE6FF;overflow:hidden;flex:1}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5F5880;margin:0}
+.seg{display:flex;background:#EFE9FF;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;height:38px;border:0;border-radius:999px;background:transparent;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#5F5880}
+.seg .s{background:#3D1A9E;color:#fff}
+.tg{width:50px;height:30px;border-radius:999px;background:#3D1A9E;position:relative;flex:none;border:0;padding:0}
+.tg span{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.tg.off{background:#D6CDEE}.tg.off span{right:auto;left:3px}
+.ans{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;border-radius:20px;border:1.5px solid #EEE7FF;background:#fff;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#1F1147}
+.lt{width:32px;height:32px;border-radius:999px;background:#F1EBFF;color:#3D1A9E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.ok{border-color:#157A53;background:#EAF7F1}
+.ok .lt{background:#157A53;color:#fff}
+.ck{width:24px;height:24px;border-radius:8px;background:#3D1A9E;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ck.n{background:#fff;border:2px solid #D2C5F5;box-sizing:border-box}
+.tp{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0EAFF;font-size:14px;font-weight:600}
+.fb{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fbi{display:flex;gap:8px;font-size:13px;line-height:1.5}
+</style>
+</helmet>
+<div class="sec" style="width: 2402px; height: 1110px">
+<div class="hdr">
+<dc-import name="Mascot" size="64" hint-size="64px,64px"></dc-import>
+<div><h1 class="st">Practice quiz &amp; written test</h1><p class="sd">Multiple-choice with explanations, and free-response answers checked by AI.</p></div>
+</div>
+<div class="rw">
+
+<div class="col"><p class="cpt">25 · Quiz setup</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><p class="h2">New quiz</p><span style="width: 44px"></span></div>
+<div class="card r" style="background: #3D1A9E; border-color: #3D1A9E; color: #fff"><div style="flex: 1"><span style="font-size: 12px; font-weight: 700; color: #D9CCFF">CALCULUS I</span><div style="font: 800 22px/1.2 'Plus Jakarta Sans', sans-serif">Practice quiz</div><span style="font-size: 13px; color: #D9CCFF">Final in 9 days</span></div><dc-import name="Mascot" size="72" hint-size="72px,72px"></dc-import></div>
+<p class="lbl">Source material</p>
+<div class="wrap"><span class="chip on">Lecture 9 slides</span><span class="chip on">Lecture 10 slides</span><span class="chip on">Ch. 3 PDF</span><span class="chip">Lecture 14 audio</span><span class="chip">+ Add</span></div>
+<p class="lbl">Topics</p>
+<div class="card" style="padding: 4px 16px">
+<div class="tp" style="border-top: 0"><span class="ck"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Limits &amp; continuity</div>
+<div class="tp"><span class="ck"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Derivative rules</div>
+<div class="tp"><span class="ck"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Chain rule</div>
+<div class="tp"><span class="ck n"></span>Related rates</div>
+</div>
+<p class="lbl">Questions</p>
+<div class="seg"><button>10</button><button class="s">15</button><button>20</button><button>30</button></div>
+<p class="lbl">Difficulty</p>
+<div class="seg"><button>Easy</button><button class="s">Medium</button><button>Hard</button></div>
+<div class="sb"><div><b style="font-size: 14px">Timed mode</b><div class="sm">1 minute per question</div></div><button class="tg off" aria-label="Timed mode, off"><span></span></button></div>
+<div style="flex: 1"></div>
+<button class="btn">Start quiz</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">26 · Question (answered)</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="sb"><button class="ib" aria-label="Quit quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button><b style="font-size: 15px">Question 7 of 15</b><button class="ib" aria-label="Flag question"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4M4 4h13l-2 4 2 4H4"></path></svg></button></div>
+<div class="bar" style="flex: none"><div style="width: 46%; height: 100%; border-radius: 8px; background: #3D1A9E"></div></div>
+<span class="chip" style="align-self: flex-start; background: #E1EBFD; border-color: #E1EBFD; color: #1D4FA8; height: 30px">Chain rule</span>
+<h2 class="h1" style="font-size: 23px; line-height: 1.3">What is the derivative of f(x) = sin(3x²)?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="ans"><span class="lt">A</span>cos(3x²)</button>
+<button class="ans ok"><span class="lt">B</span><span style="flex: 1">6x · cos(3x²)</span><svg class="i" style="color: #157A53" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+<button class="ans"><span class="lt">C</span>3x² · cos(3x²)</button>
+<button class="ans"><span class="lt">D</span>−6x · sin(3x²)</button>
+</div>
+<div class="card" style="background: #EAF7F1; border-color: #C9EBDB; display: flex; flex-direction: column; gap: 6px">
+<div class="r" style="gap: 8px"><dc-import name="Mascot" size="30" hint-size="30px,30px"></dc-import><b style="color: #0F4F36; font-size: 15px">Correct! Nice work.</b></div>
+<p class="p" style="font-size: 13px">Use the chain rule: the outer derivative cos(u) is multiplied by the inner derivative u′ = 6x, so f′(x) = 6x · cos(3x²).</p>
+<span class="sm" style="font-weight: 700">Source: Lecture 10 slides, p. 8</span>
+</div>
+<div style="flex: 1"></div>
+<button class="btn">Next question</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">27 · Quiz results &amp; review</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><button class="ib" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button><p class="h2">Results</p><button class="ib" aria-label="Share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 14v6h16v-6"></path></svg></button></div>
+<div class="r" style="justify-content: center; gap: 18px">
+<div style="width: 132px; height: 132px; border-radius: 999px; background: conic-gradient(#3D1A9E 0 80%, #E2D8FB 80% 100%); display: flex; align-items: center; justify-content: center"><div style="width: 104px; height: 104px; border-radius: 999px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center"><b style="font: 800 32px/1 'Plus Jakarta Sans', sans-serif; color: #2B1270">80%</b><span class="sm" style="font-weight: 700">12 / 15</span></div></div>
+<dc-import name="Mascot" size="96" hint-size="96px,96px"></dc-import>
+</div>
+<div style="text-align: center"><h2 class="h1" style="font-size: 22px">Great job, Maya!</h2><p class="p" style="margin-top: 2px">+6% on last attempt · 9 min 42 s</p></div>
+<div class="r" style="gap: 8px">
+<div class="card" style="flex: 1; padding: 10px; text-align: center"><b style="font-size: 16px; color: #157A53">100%</b><div class="sm">Limits</div></div>
+<div class="card" style="flex: 1; padding: 10px; text-align: center"><b style="font-size: 16px; color: #157A53">83%</b><div class="sm">Derivatives</div></div>
+<div class="card" style="flex: 1; padding: 10px; text-align: center"><b style="font-size: 16px; color: #B8452B">60%</b><div class="sm">Chain rule</div></div>
+</div>
+<div class="sb"><p class="lbl">Review wrong answers · 3</p></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 8px; padding: 14px">
+<b style="font-size: 14px">Q4. lim (x→0) sin(x) / x = ?</b>
+<div class="r" style="gap: 6px; font-size: 13px; color: #B42318"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Your answer: 0</div>
+<div class="r" style="gap: 6px; font-size: 13px; color: #0F7048; font-weight: 700"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Correct: 1</div>
+<p class="sm" style="margin: 0; line-height: 1.5">A standard limit: as x → 0, sin(x) and x shrink at the same rate, so the ratio approaches 1.</p>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 8px; padding: 14px">
+<b style="font-size: 14px">Q11. d/dx [e^(2x) · x]</b>
+<div class="r" style="gap: 6px; font-size: 13px; color: #B42318"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Your answer: 2e^(2x)</div>
+</div>
+<div class="r" style="gap: 10px"><button class="btn2">Retake</button><button class="btn">Practice chain rule</button></div>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">28 · Written test · answer</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="sb"><button class="ib" aria-label="Quit test"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button><div style="text-align: center"><b style="font-size: 15px">Question 2 of 5</b><div class="sm">Biology 101 · Written test</div></div><span class="chip" style="height: 32px; padding: 0 10px"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>14:20</span></div>
+<div class="r" style="gap: 6px"><div style="flex: 1; height: 6px; border-radius: 6px; background: #3D1A9E"></div><div style="flex: 1; height: 6px; border-radius: 6px; background: #8B45F5"></div><div style="flex: 1; height: 6px; border-radius: 6px; background: #E2D8FB"></div><div style="flex: 1; height: 6px; border-radius: 6px; background: #E2D8FB"></div><div style="flex: 1; height: 6px; border-radius: 6px; background: #E2D8FB"></div></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 8px">
+<span class="sm" style="font-weight: 800; color: #8E2259">10 POINTS</span>
+<h2 class="h2" style="font-size: 19px; line-height: 1.4">Explain why the electron transport chain stops if oxygen is not available.</h2>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+<label for="wt-a" style="font-size: 13px; font-weight: 700; color: #2B1270">Your answer</label>
+<textarea id="wt-a" style="flex: 1; resize: none; border-radius: 22px; border: 2px solid #8B45F5; background: #fff; padding: 16px; font: 500 15px/1.6 'Plus Jakarta Sans', sans-serif; color: #1F1147; box-shadow: 0 0 0 4px rgba(139,69,245,.12)">Oxygen is the final electron acceptor at the end of the chain. Without it, electrons can't leave the last complex so the chain backs up. Then NADH can't drop off its electrons and the proton gradient isn't maintained, so ATP synthase stops making ATP.</textarea>
+<div class="sb"><span class="sm">54 words · autosaved</span><button class="chip" style="height: 32px"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>Dictate</button></div>
+</div>
+<div class="r" style="gap: 10px"><button class="btn2" style="width: 130px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg>Hint</button><button class="btn">Submit answer</button></div>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">29 · Written test · feedback</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 12px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><b style="font-size: 15px">Feedback · Q2</b><span style="width: 44px"></span></div>
+<div class="card r" style="gap: 14px">
+<div style="width: 76px; height: 76px; border-radius: 999px; background: conic-gradient(#157A53 0 80%, #E2D8FB 80% 100%); display: flex; align-items: center; justify-content: center; flex: none"><div style="width: 60px; height: 60px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: center; font: 800 20px 'Plus Jakarta Sans', sans-serif; color: #0F4F36">8/10</div></div>
+<div><b style="font-size: 16px">Strong answer!</b><p class="sm" style="margin: 2px 0 0; line-height: 1.5">You explained the mechanism well. Add the role of water and NAD⁺ for full marks.</p></div>
+</div>
+<div class="fb" style="background: #EAF7F1">
+<div class="r" style="gap: 8px; font-weight: 800; font-size: 14px; color: #0F4F36"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>What you got right</div>
+<div class="fbi"><span style="color: #157A53">•</span>Oxygen is the final electron acceptor.</div>
+<div class="fbi"><span style="color: #157A53">•</span>Electrons back up and the chain stalls.</div>
+<div class="fbi"><span style="color: #157A53">•</span>Proton gradient collapses, so ATP synthase stops.</div>
+</div>
+<div class="fb" style="background: #FFF3E0">
+<div class="r" style="gap: 8px; font-weight: 800; font-size: 14px; color: #8A4B00"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg>What you missed</div>
+<div class="fbi"><span style="color: #B86A00">•</span>Oxygen combines with electrons and H⁺ to form water.</div>
+<div class="fbi"><span style="color: #B86A00">•</span>NAD⁺ isn't regenerated, so glycolysis and Krebs slow too.</div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; background: #F6F2FF; border-color: #E8DEFF">
+<b style="font-size: 14px; color: #2B1270">Model answer</b>
+<p class="sm" style="margin: 0; line-height: 1.55; font-size: 13px; color: #3E3863">O₂ accepts electrons at Complex IV and forms H₂O. Without O₂, electrons can't be passed on, the carriers stay reduced and proton pumping stops. The H⁺ gradient dissipates, ATP synthase halts, and NADH can't be oxidised back to NAD⁺, so earlier stages slow down as well.</p>
+</div>
+<div style="flex: 1"></div>
+<button class="btn">Next question</button>
+</div></div></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2402,"height":1110}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

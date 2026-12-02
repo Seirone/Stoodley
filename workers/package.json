@@ -1,0 +1,45 @@
+{
+  "name": "@stoodley/workers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./lib": "./src/lib/index.ts",
+    "./schemas": "./src/schemas/index.ts",
+    "./prompts": "./src/prompts/index.ts",
+    "./testing": "./src/lib/testing/index.ts"
+  },
+  "scripts": {
+    "dev": "trigger dev",
+    "deploy": "trigger deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.15.0",
+    "@deepgram/sdk": "5.21.0",
+    "@elevenlabs/elevenlabs-js": "2.80.0",
+    "@stoodley/core": "*",
+    "@supabase/supabase-js": "2.120.0",
+    "@trigger.dev/sdk": "4.8.10",
+    "expo-server-sdk": "8.0.0",
+    "fast-xml-parser": "5.12.1",
+    "heic-convert": "2.1.0",
+    "jszip": "3.10.2",
+    "mammoth": "1.13.0",
+    "pdf-lib": "1.17.1",
+    "sharp": "0.35.6",
+    "unpdf": "2.2.3",
+    "voyageai": "0.6.0",
+    "youtubei.js": "18.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@trigger.dev/build": "4.8.10",
+    "@types/heic-convert": "2.1.1",
+    "@types/node": "26.6.11",
+    "trigger.dev": "4.8.10",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

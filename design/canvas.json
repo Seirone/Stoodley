@@ -1,0 +1,244 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 2402,
+      "h": 1110,
+      "title": "1 · Brand, splash & welcome",
+      "page": "mobile"
+    },
+    {
+      "file": "Onboarding.dc.html",
+      "x": 0,
+      "y": 1230,
+      "w": 2868,
+      "h": 1110,
+      "title": "2 · Sign up, questions & paywall",
+      "page": "mobile"
+    },
+    {
+      "file": "HomeCreate.dc.html",
+      "x": 0,
+      "y": 2460,
+      "w": 2402,
+      "h": 1110,
+      "title": "3 · Home & Create",
+      "page": "mobile"
+    },
+    {
+      "file": "Courses.dc.html",
+      "x": 0,
+      "y": 3690,
+      "w": 2402,
+      "h": 1110,
+      "title": "4 · Courses",
+      "page": "mobile"
+    },
+    {
+      "file": "LibraryNotes.dc.html",
+      "x": 0,
+      "y": 4920,
+      "w": 1936,
+      "h": 1110,
+      "title": "5 · Library, notes & flashcards",
+      "page": "mobile"
+    },
+    {
+      "file": "QuizTest.dc.html",
+      "x": 0,
+      "y": 6150,
+      "w": 2402,
+      "h": 1110,
+      "title": "6 · Quiz & written test",
+      "page": "mobile"
+    },
+    {
+      "file": "TutorPodcast.dc.html",
+      "x": 0,
+      "y": 7380,
+      "w": 2402,
+      "h": 1110,
+      "title": "7 · AI Tutor & podcast",
+      "page": "mobile"
+    },
+    {
+      "file": "LectureVideo.dc.html",
+      "x": 0,
+      "y": 8610,
+      "w": 2402,
+      "h": 1110,
+      "title": "8 · Lecture note taker & video summarizer",
+      "page": "mobile"
+    },
+    {
+      "file": "PlannerProfile.dc.html",
+      "x": 0,
+      "y": 9840,
+      "w": 2868,
+      "h": 1110,
+      "title": "9 · Planner, progress & profile",
+      "page": "mobile"
+    },
+    {
+      "file": "Mascot.dc.html",
+      "x": 0,
+      "y": 11070,
+      "w": 240,
+      "h": 240,
+      "title": "Component · Mascot",
+      "page": "mobile"
+    },
+    {
+      "file": "TabBar.dc.html",
+      "x": 320,
+      "y": 11070,
+      "w": 390,
+      "h": 88,
+      "title": "Component · Tab bar",
+      "page": "mobile"
+    },
+    {
+      "file": "Wordmark.dc.html",
+      "x": 790,
+      "y": 11070,
+      "w": 520,
+      "h": 160,
+      "title": "Component · Wordmark",
+      "page": "mobile"
+    },
+    {
+      "file": "WebDashboard.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Dashboard",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebCourse.dc.html",
+      "x": 1560,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Course hub",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebCreate.dc.html",
+      "x": 0,
+      "y": 1120,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Upload & generate",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebLibrary.dc.html",
+      "x": 1560,
+      "y": 1120,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Library",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebNotes.dc.html",
+      "x": 0,
+      "y": 2240,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · PDF notes",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebFlashcards.dc.html",
+      "x": 1560,
+      "y": 2240,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Flashcard study",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebQuiz.dc.html",
+      "x": 0,
+      "y": 3360,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Practice quiz",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebTutor.dc.html",
+      "x": 1560,
+      "y": 3360,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · AI Tutor",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebLecture.dc.html",
+      "x": 0,
+      "y": 4480,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Lecture notes",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebPlanner.dc.html",
+      "x": 1560,
+      "y": 4480,
+      "w": 1440,
+      "h": 1000,
+      "title": "Web · Planner & progress",
+      "expand": "fill",
+      "page": "web",
+      "is_interactive": true
+    },
+    {
+      "file": "WebSidebar.dc.html",
+      "x": 3120,
+      "y": 0,
+      "w": 260,
+      "h": 1000,
+      "title": "Component · Web sidebar",
+      "page": "web"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "mobile",
+      "name": "Mobile app"
+    },
+    {
+      "id": "web",
+      "name": "Web app"
+    }
+  ]
+}

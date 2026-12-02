@@ -1,0 +1,27 @@
+node_modules/
+.turbo/
+dist/
+.next/
+out/
+.expo/
+web-build/
+expo-env.d.ts
+ios/
+android/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# local env files (keys never get committed)
+.env
+.env*.local
+
+# OS / editor
+.DS_Store
+*.log
+
+# Supabase CLI link state
+supabase/.temp/
+
+# Trigger.dev CLI dev output
+workers/.trigger/

@@ -1,0 +1,22 @@
+{
+  "name": "stoodley",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "supabase",
+    "workers"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "mobile": "npm run start --workspace @stoodley/mobile",
+    "web": "npm run dev --workspace @stoodley/web",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "build": "turbo run build"
+  },
+  "packageManager": "npm@11.20.0",
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}

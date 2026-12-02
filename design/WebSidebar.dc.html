@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web sidebar</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Main" style="box-sizing: border-box; padding: 22px 16px; display: flex; flex-direction: column; gap: 18px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1F1147">
+<div style="padding: 0 6px"><dc-import name="Wordmark" size="30" hint-size="150px,56px"></dc-import></div>
+<a href="WebCreate.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 999px; background: #3D1A9E; color: #FFFFFF; font-weight: 700; font-size: 15px; text-decoration: none; box-shadow: 0 8px 20px rgba(61,26,158,.25)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create</a>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="WebDashboard.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; background: {{dBg}}; color: {{dC}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+<a href="WebCourse.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; background: {{cBg}}; color: {{cC}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg>Courses</a>
+<a href="WebLibrary.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; background: {{lBg}}; color: {{lC}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"></path><path d="M2 13l10 5 10-5"></path><path d="M2 18l10 5 10-5"></path></svg>Library</a>
+<a href="WebTutor.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; background: {{tBg}}; color: {{tC}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>AI Tutor</a>
+<a href="WebLecture.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; background: {{rBg}}; color: {{rC}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"></path></svg>Lectures</a>
+<a href="WebPlanner.dc.html" style="display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 14px; background: {{pBg}}; color: {{pC}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"></path></svg>Planner &amp; progress</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #6E6790; padding: 0 12px 4px">MY COURSES</span>
+<a href="WebCourse.dc.html" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; color: #1F1147"><span style="width: 10px; height: 10px; border-radius: 4px; background: #2560CC"></span><span style="flex: 1">Calculus I</span><span style="font-size: 11px; font-weight: 800; color: #3D1A9E">9d</span></a>
+<a href="WebCourse.dc.html" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; color: #1F1147"><span style="width: 10px; height: 10px; border-radius: 4px; background: #157A53"></span><span style="flex: 1">Biology 101</span><span style="font-size: 11px; font-weight: 800; color: #3D1A9E">13d</span></a>
+<a href="WebCourse.dc.html" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; color: #1F1147"><span style="width: 10px; height: 10px; border-radius: 4px; background: #B0306F"></span><span style="flex: 1">Intro to Psychology</span><span style="font-size: 11px; font-weight: 800; color: #3D1A9E">16d</span></a>
+<a href="WebCourse.dc.html" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px; color: #1F1147"><span style="width: 10px; height: 10px; border-radius: 4px; background: #B8452B"></span><span style="flex: 1">World History</span><span style="font-size: 11px; font-weight: 800; color: #3D1A9E">18d</span></a>
+</div>
+<div style="background: #3D1A9E; border-radius: 22px; padding: 16px; color: #FFFFFF; display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden">
+<div style="position: absolute; right: -14px; bottom: -14px"><dc-import name="Mascot" size="76" hint-size="76px,76px"></dc-import></div>
+<span style="font-size: 11px; font-weight: 800; color: #F5B81C">STOODLEY PRO</span>
+<span style="font-size: 14px; font-weight: 700; max-width: 140px; line-height: 1.35">Unlimited uploads, podcasts &amp; tutor</span>
+<span style="font-size: 12px; color: #D9CCFF">Active until Jan 12, 2027</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px">
+<span style="width: 38px; height: 38px; border-radius: 999px; background: #F1EBFF; color: #3D1A9E; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">MR</span>
+<span style="flex: 1; font-size: 14px; font-weight: 700">Maya Reyes<br><span style="font-size: 12px; font-weight: 600; color: #5F5880">University</span></span>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#5F5880" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["dashboard","courses","library","tutor","lectures","planner"],"default":"dashboard"},"$preview":{"width":260,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'dashboard';
+const bg = (k) => (a === k ? '#FFFFFF' : 'transparent');
+const c = (k) => (a === k ? '#3D1A9E' : '#4A4468');
+return { dBg: bg('dashboard'), dC: c('dashboard'), cBg: bg('courses'), cC: c('courses'), lBg: bg('library'), lC: c('library'), tBg: bg('tutor'), tC: c('tutor'), rBg: bg('lectures'), rC: c('lectures'), pBg: bg('planner'), pC: c('planner') };
+}
+}
+</script>
+</body>
+</html>

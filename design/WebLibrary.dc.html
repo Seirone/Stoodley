@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoodley web · Library</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#F8F5FF}
+.side{flex:1 1 240px;background:#EFE8FF;border-right:1px solid #E4DAFF}
+.main{flex:999 1 560px;min-width:0;padding:28px clamp(16px,3vw,40px) 48px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px;background:linear-gradient(180deg,#EEE6FF 0,#F8F5FF 320px)}
+.h1{font:800 32px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.sm{font-size:13px;color:#5F5880}
+.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.on{background:#3D1A9E;color:#fff;border-color:#3D1A9E}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:40px;height:40px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:10px;height:46px;border-radius:999px;background:#fff;border:1.5px solid #E2D8FB;padding:0 18px;color:#6E6790;font-size:14px;flex:1 1 260px;max-width:420px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.it{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(74,31,184,.05);color:#1F1147;font-weight:500}
+.tile{width:44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.ty{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px}
+.bar{height:6px;border-radius:6px;background:#EDE6FF;overflow:hidden}
+.cd{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5F5880}
+.cd span{width:8px;height:8px;border-radius:3px}
+.vt{display:flex;background:#fff;border:1.5px solid #E2D8FB;border-radius:999px;padding:3px}
+.vt button{width:38px;height:34px;border:0;border-radius:999px;background:transparent;color:#5F5880;display:flex;align-items:center;justify-content:center}
+.vt .s{background:#3D1A9E;color:#fff}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="WebSidebar" active="library" hint-size="100%,1000px"></dc-import></div>
+<main class="main">
+<div class="sb">
+<div><h1 class="h1">Library</h1><p class="sm" style="margin: 4px 0 0; font-size: 15px">64 study items across 4 courses</p></div>
+<div class="r" style="flex: 1 1 360px; justify-content: flex-end; flex-wrap: wrap">
+<div class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Search your library</div>
+<div class="vt"><button class="s" aria-label="Grid view"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg></button><button aria-label="List view"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></button></div>
+</div>
+</div>
+<div class="sb">
+<div class="r" style="gap: 8px; flex-wrap: wrap"><span class="chip on">All · 64</span><span class="chip">Notes · 14</span><span class="chip">Flashcards · 12</span><span class="chip">Quizzes · 11</span><span class="chip">Tests · 6</span><span class="chip">Podcasts · 8</span><span class="chip">Lessons · 5</span><span class="chip">Videos · 8</span></div>
+<div class="r" style="gap: 8px"><span class="chip">All courses<svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span><span class="chip">Recent<svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></div>
+</div>
+<div class="grid">
+<a href="WebFlashcards.dc.html" class="it"><div class="sb"><span class="tile" style="background: #FDE3EE; color: #B0306F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v13H4z"></path><path d="M8 3h12v13"></path></svg></span><span class="ty" style="background: #FDE3EE; color: #8E2259">Flashcards</span></div><b style="font-size: 16px">Krebs Cycle</b><span class="cd"><span style="background: #157A53"></span>Biology 101 · 40 cards</span><div class="bar"><div style="width: 45%; height: 100%; background: #B0306F"></div></div><span class="sm">45% known · studied 2h ago</span></a>
+<a href="WebNotes.dc.html" class="it"><div class="sb"><span class="tile" style="background: #F1EBFF; color: #4A1FB8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><span class="ty" style="background: #F1EBFF; color: #3D1A9E">Notes</span></div><b style="font-size: 16px">Cellular Respiration</b><span class="cd"><span style="background: #157A53"></span>Biology 101 · from Lecture 12 PDF</span><span class="sm">4 sections · 12 key terms · Today</span></a>
+<a href="WebQuiz.dc.html" class="it"><div class="sb"><span class="tile" style="background: #E1EBFD; color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></span><span class="ty" style="background: #E1EBFD; color: #1D4FA8">Quiz</span></div><b style="font-size: 16px">Derivative Rules</b><span class="cd"><span style="background: #2560CC"></span>Calculus I · 15 questions</span><div class="bar"><div style="width: 80%; height: 100%; background: #2560CC"></div></div><span class="sm">Best 80% · 3 attempts</span></a>
+<a href="WebNotes.dc.html" class="it"><div class="sb"><span class="tile" style="background: #DDF3EA; color: #157A53"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg></span><span class="ty" style="background: #DDF3EA; color: #0F4F36">Podcast</span></div><b style="font-size: 16px">Cellular Respiration, Explained</b><span class="cd"><span style="background: #157A53"></span>Biology 101 · 10 min</span><div class="bar"><div style="width: 36%; height: 100%; background: #157A53"></div></div><span class="sm">3:42 listened · Sam &amp; Jo</span></a>
+<a href="WebQuiz.dc.html" class="it"><div class="sb"><span class="tile" style="background: #FFE9DC; color: #B8452B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span><span class="ty" style="background: #FFE9DC; color: #8F3520">Written test</span></div><b style="font-size: 16px">Electron Transport Chain</b><span class="cd"><span style="background: #157A53"></span>Biology 101 · 5 questions</span><span class="sm">Scored 74% · Nov 29</span></a>
+<a href="WebTutor.dc.html" class="it"><div class="sb"><span class="tile" style="background: #FFF0C7; color: #8A5A00"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span><span class="ty" style="background: #FFF0C7; color: #6B4600">Lesson</span></div><b style="font-size: 16px">How Memory Works</b><span class="cd"><span style="background: #B0306F"></span>Intro to Psychology · 5 parts</span><div class="bar"><div style="width: 35%; height: 100%; background: #C98A00"></div></div><span class="sm">Part 2 of 5 in progress</span></a>
+<a href="WebLecture.dc.html" class="it"><div class="sb"><span class="tile" style="background: #FDE4E4; color: #C02B2B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg></span><span class="ty" style="background: #FDE4E4; color: #9A1F1F">Lecture</span></div><b style="font-size: 16px">Lecture 14 – Related Rates</b><span class="cd"><span style="background: #2560CC"></span>Calculus I · 52 min</span><span class="sm">Notes · 24 cards · quiz · 2 bookmarks</span></a>
+<a href="WebLecture.dc.html" class="it"><div class="sb"><span class="tile" style="background: #E1EBFD; color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"></path><path d="M10 9l5 3-5 3z"></path></svg></span><span class="ty" style="background: #E1EBFD; color: #1D4FA8">Video summary</span></div><b style="font-size: 16px">The Krebs Cycle in 9 Minutes</b><span class="cd"><span style="background: #157A53"></span>Biology 101 · YouTube</span><span class="sm">6 timestamped sections</span></a>
+<a href="WebFlashcards.dc.html" class="it"><div class="sb"><span class="tile" style="background: #FDE3EE; color: #B0306F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v13H4z"></path><path d="M8 3h12v13"></path></svg></span><span class="ty" style="background: #FDE3EE; color: #8E2259">Flashcards</span></div><b style="font-size: 16px">Classical Conditioning</b><span class="cd"><span style="background: #B0306F"></span>Intro to Psychology · 28 cards</span><div class="bar"><div style="width: 82%; height: 100%; background: #B0306F"></div></div><span class="sm">82% known</span></a>
+<a href="WebNotes.dc.html" class="it"><div class="sb"><span class="tile" style="background: #F1EBFF; color: #4A1FB8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><span class="ty" style="background: #F1EBFF; color: #3D1A9E">Notes</span></div><b style="font-size: 16px">Causes of World War I</b><span class="cd"><span style="background: #B8452B"></span>World History · from Ch. 21 PDF</span><span class="sm">5 sections · 18 key terms</span></a>
+<a href="WebQuiz.dc.html" class="it"><div class="sb"><span class="tile" style="background: #E1EBFD; color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></span><span class="ty" style="background: #E1EBFD; color: #1D4FA8">Quiz</span></div><b style="font-size: 16px">Limits &amp; Continuity</b><span class="cd"><span style="background: #2560CC"></span>Calculus I · 10 questions</span><div class="bar"><div style="width: 100%; height: 100%; background: #2560CC"></div></div><span class="sm">Best 100%</span></a>
+<a href="WebCreate.dc.html" class="it" style="border: 2px dashed #C9B8F5; background: #FBF9FF; align-items: center; justify-content: center; text-align: center; box-shadow: none"><dc-import name="Mascot" size="64" hint-size="64px,64px"></dc-import><b style="font-size: 15px; color: #3D1A9E">Make something new</b><span class="sm">Upload a file or paste a link</span></a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

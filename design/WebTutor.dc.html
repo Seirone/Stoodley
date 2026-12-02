@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoodley web · AI Tutor</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#F8F5FF}
+.side{flex:1 1 240px;background:#EFE8FF;border-right:1px solid #E4DAFF}
+.main{flex:999 1 560px;min-width:0;padding:24px clamp(16px,3vw,32px) 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.sm{font-size:13px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(74,31,184,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;white-space:nowrap}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:40px;height:40px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.les{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.chat{flex:1 1 360px;min-width:0;background:#fff;border:1px solid #EEE7FF;border-radius:28px;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(74,31,184,.06);overflow:hidden}
+.plan{display:flex;gap:8px;flex-wrap:wrap}
+.pp{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;background:#fff;border:1.5px solid #EEE7FF;font-size:13px;font-weight:700;color:#5F5880}
+.pp span{width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:#F1EBFF;color:#3D1A9E}
+.pp.d span{background:#157A53;color:#fff}
+.pp.c{border-color:#3D1A9E;color:#2B1270;background:#F6F2FF}
+.pp.c span{background:#3D1A9E;color:#fff}
+.box{flex:1 1 120px;border:2px solid #3D1A9E;border-radius:18px;padding:14px 10px;text-align:center;font-size:14px;font-weight:800;color:#2B1270;background:#fff}
+.me{align-self:flex-end;max-width:85%;background:#3D1A9E;color:#fff;border-radius:22px 22px 6px 22px;padding:12px 16px;font-size:14px;line-height:1.55}
+.ai{align-self:flex-start;max-width:90%;background:#F6F2FF;border-radius:22px 22px 22px 6px;padding:12px 16px;font-size:14px;line-height:1.55;color:#1F1147;display:flex;flex-direction:column;gap:8px}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#3D1A9E;background:#fff;border-radius:999px;padding:4px 10px;align-self:flex-start}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="WebSidebar" active="tutor" hint-size="100%,1000px"></dc-import></div>
+<main class="main">
+<section class="les" aria-label="Lesson">
+<div class="sb"><div><div class="r sm" style="font-weight: 700; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 4px; background: #B0306F"></span>Intro to Psychology · Lesson from 3 sources</div><h1 style="font: 800 30px/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -.025em; margin: 4px 0 0; color: #2B1270">How Memory Works</h1></div><span class="sm" style="font-weight: 800">35% · ~45 min left</span></div>
+<div class="plan">
+<span class="pp d"><span><svg class="i" style="width: 13px; height: 13px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>What is memory?</span>
+<span class="pp c"><span>2</span>Multi-store model</span>
+<span class="pp"><span>3</span>Working memory</span>
+<span class="pp"><span>4</span>Levels of processing</span>
+<span class="pp"><span>5</span>Forgetting</span>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 16px; padding: 28px">
+<span style="font-size: 12px; font-weight: 800; color: #8E2259; letter-spacing: .05em">PART 2 OF 5</span>
+<h2 style="font: 800 26px/1.2 'Plus Jakarta Sans', sans-serif; margin: 0; color: #2B1270">The multi-store model</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3E3863">Atkinson and Shiffrin (1968) proposed that memory moves through three separate stores. Information only passes to the next store if you <b>pay attention</b> to it, and only stays in long-term memory if it's <b>rehearsed</b>.</p>
+<div class="r" style="gap: 8px; flex-wrap: wrap">
+<div class="box">Sensory memory<br><span class="sm" style="font-weight: 600">under 1 second</span></div>
+<svg class="i" style="color: #8B45F5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<div class="box">Short-term memory<br><span class="sm" style="font-weight: 600">~20 s · 7 ± 2 items</span></div>
+<svg class="i" style="color: #8B45F5" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<div class="box" style="background: #3D1A9E; color: #fff">Long-term memory<br><span style="font-size: 13px; font-weight: 600; color: #D9CCFF">unlimited</span></div>
+</div>
+<div class="r" style="gap: 12px; align-items: flex-start; background: #FFF7E0; border-radius: 18px; padding: 14px 16px"><svg class="i" style="color: #9A5B00; margin-top: 2px" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg><span style="font-size: 14px; line-height: 1.55; color: #5A3A00"><b>Exam tip from your lecture:</b> Dr. Chen said to know one strength (clear structure, supported by case studies) and one criticism (too simple; STM isn't a single store).</span></div>
+<div style="border-top: 1px solid #F0EAFF; padding-top: 16px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-size: 15px">Quick check: What moves information from STM into LTM?</b>
+<div class="r" style="gap: 10px; flex-wrap: wrap"><span class="chip" style="background: #3D1A9E; color: #fff; border-color: #3D1A9E; height: 40px">Rehearsal</span><span class="chip" style="height: 40px">Sensory input</span><span class="chip" style="height: 40px">Forgetting</span></div>
+</div>
+</div>
+<div class="sb"><button class="btn2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Part 1</button><button class="btn">Continue to part 3<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></div>
+</section>
+<section class="chat" aria-label="Tutor chat">
+<div class="sb" style="padding: 16px 18px; border-bottom: 1px solid #F0EAFF"><div class="r" style="gap: 10px"><dc-import name="Mascot" size="40" hint-size="40px,40px"></dc-import><div><b style="font-size: 15px">Stoodley Tutor</b><div class="sm">Knows your Psychology materials</div></div></div><button class="ib" aria-label="New chat"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button></div>
+<div style="flex: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div class="me">What's the difference between short-term memory and working memory?</div>
+<div class="ai"><span>Good question. They're closely linked but not the same:</span><span><b>Short-term memory</b> is a single, passive store that holds info for about 20 seconds.</span><span><b>Working memory</b> (Baddeley &amp; Hitch) is an active workspace with parts: a phonological loop, a visuospatial sketchpad and a central executive.</span><span class="src"><svg class="i" style="width: 13px; height: 13px" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path></svg>Lecture 7 slides · p. 12</span></div>
+<div class="me">Can you give me an example?</div>
+<div class="ai"><span>Working out 14 × 6 in your head: you hold "14" in the phonological loop while the central executive does the maths. Short-term memory just stores; working memory stores <i>and</i> processes.</span></div>
+</div>
+<div style="padding: 0 18px 10px; display: flex; gap: 8px; flex-wrap: wrap"><span class="chip">Quiz me on this</span><span class="chip">Explain simpler</span><span class="chip">Make flashcards</span></div>
+<div style="margin: 0 14px 14px; border: 1.5px solid #E2D8FB; border-radius: 22px; padding: 12px 12px 10px 16px; display: flex; flex-direction: column; gap: 10px">
+<label for="tutor-q" class="sm" style="position: absolute; left: -9999px">Ask the tutor</label>
+<input id="tutor-q" placeholder="Ask anything about Intro to Psychology…" style="border: 0; outline: 0; font: 500 15px 'Plus Jakarta Sans', sans-serif; color: #1F1147; background: transparent">
+<div class="sb"><div class="r" style="gap: 6px"><button class="ib" style="width: 34px; height: 34px" aria-label="Attach file"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><span class="chip" style="height: 34px">Step by step</span></div><div class="r" style="gap: 6px"><button class="ib" style="width: 34px; height: 34px; border: 0" aria-label="Voice input"><svg class="i" style="width: 17px; height: 17px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg></button><button class="ib" style="width: 38px; height: 38px; background: #3D1A9E; color: #fff; border: 0" aria-label="Send"><svg class="i" style="width: 17px; height: 17px" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path></svg></button></div></div>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

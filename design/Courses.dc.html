@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Courses</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.sec{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#E9E0FF;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;gap:32px}
+.hdr{display:flex;align-items:center;gap:16px}
+.st{font:800 36px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0;color:#2B1270}
+.sd{margin:4px 0 0;color:#5F5880;font-size:16px}
+.rw{display:flex;gap:56px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.cpt{font-size:15px;font-weight:700;color:#5F5880;margin:0}
+.ph{width:410px;height:864px;box-sizing:border-box;padding:10px;border-radius:60px;background:#D7C9FB;box-shadow:inset 0 0 0 2px #EDE6FF,0 30px 60px rgba(74,31,184,.18)}
+.sc{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:linear-gradient(180deg,#ECE3FF 0%,#F8F5FF 34%,#FFFFFF 100%)}
+.isl{position:absolute;top:11px;left:135px;width:120px;height:34px;border-radius:20px;background:#120A2E;z-index:9}
+.bd{position:absolute;top:0;left:0;right:0;bottom:0;padding:62px 20px 104px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.tb{position:absolute;left:0;bottom:0;z-index:4}
+.h1{font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.h2{font:800 17px/1.3 'Plus Jakarta Sans',sans-serif;margin:0;color:#1F1147}
+.p{margin:0;font-size:14px;line-height:1.5;color:#5F5880}
+.sm{font-size:12px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(74,31,184,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;width:100%;flex:none}
+.btn2{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;width:100%;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.on{background:#3D1A9E;color:#fff;border-color:#3D1A9E}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.bar{height:8px;border-radius:8px;background:#EDE6FF;overflow:hidden;flex:1}
+.fill{height:100%;border-radius:8px;background:#7A4DF0}
+.tile{width:44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.t{font-size:15px;font-weight:800;margin:0}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5F5880;margin:0}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:700;color:#2B1270}
+.in{height:52px;border-radius:16px;border:1.5px solid #E2D8FB;background:#fff;padding:0 16px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#1F1147;box-sizing:border-box;width:100%}
+.sw{width:36px;height:36px;border-radius:999px;border:0;padding:0}
+.tg{width:50px;height:30px;border-radius:999px;background:#3D1A9E;position:relative;flex:none;border:0;padding:0}
+.tg span{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.gi{background:#fff;border:1px solid #EEE7FF;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.ml{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0EAFF}
+.ft{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex:none}
+.st2{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px}
+</style>
+</helmet>
+<div class="sec" style="width: 2402px; height: 1110px">
+<div class="hdr">
+<dc-import name="Mascot" size="64" hint-size="64px,64px"></dc-import>
+<div><h1 class="st">Courses</h1><p class="sd">Every course has an exam date, its materials, everything generated from them, and the tutor.</p></div>
+</div>
+<div class="rw">
+
+<div class="col"><p class="cpt">16 · Course list</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="sb"><h2 class="h1">Courses</h2><button class="ib" style="background: #3D1A9E; color: #fff; border: 0" aria-label="Add course"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="r" style="height: 48px; border-radius: 999px; background: #fff; border: 1.5px solid #E2D8FB; padding: 0 16px; color: #6E6790; font-size: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Search courses</div>
+<div class="r" style="gap: 8px"><span class="chip on">Fall 2026 · 4</span><span class="chip">Archived · 3</span></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="r"><span class="tile" style="background: #E1EBFD; color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 4h6M4 4v6M20 20h-6M20 20v-6"></path></svg></span><div style="flex: 1"><p class="t">Calculus I</p><span class="sm">MATH 151 · Prof. Okafor</span></div><span class="st2" style="background: #3D1A9E; color: #fff">9 days</span></div>
+<div class="r" style="gap: 8px"><div class="bar"><div class="fill" style="width: 72%; background: #2560CC"></div></div><span class="sm" style="font-weight: 700">72%</span></div>
+<span class="sm">14 materials · 9 study sets · Final Thu, Dec 10</span>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="r"><span class="tile" style="background: #DDF3EA; color: #157A53"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12M8 7h8M8 17h8"></path></svg></span><div style="flex: 1"><p class="t">Biology 101</p><span class="sm">BIO 101 · Dr. Alvarez</span></div><span class="st2" style="background: #F1EBFF; color: #3D1A9E">13 days</span></div>
+<div class="r" style="gap: 8px"><div class="bar"><div class="fill" style="width: 64%; background: #157A53"></div></div><span class="sm" style="font-weight: 700">64%</span></div>
+<span class="sm">12 materials · 11 study sets · Final Mon, Dec 14</span>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="r"><span class="tile" style="background: #F9E1EE; color: #B0306F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-6 0 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5zM12 5a3 3 0 1 1 6 0 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"></path></svg></span><div style="flex: 1"><p class="t">Intro to Psychology</p><span class="sm">PSYC 110 · Dr. Chen</span></div><span class="st2" style="background: #F1EBFF; color: #3D1A9E">16 days</span></div>
+<div class="r" style="gap: 8px"><div class="bar"><div class="fill" style="width: 48%; background: #B0306F"></div></div><span class="sm" style="font-weight: 700">48%</span></div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="r"><span class="tile" style="background: #FFE9DC; color: #B8452B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span><div style="flex: 1"><p class="t">World History</p><span class="sm">HIST 120 · Prof. Martin</span></div><span class="st2" style="background: #F1EBFF; color: #3D1A9E">18 days</span></div>
+</div>
+</div>
+<div class="tb"><dc-import name="TabBar" active="courses" hint-size="390px,88px"></dc-import></div>
+</div></div></div>
+
+<div class="col"><p class="cpt">17 · Create / edit course</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="padding-bottom: 34px">
+<div class="sb"><button class="ib" aria-label="Cancel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button><p class="h2">Edit course</p><a href="#" style="font-size: 15px; width: 44px; text-align: right">Save</a></div>
+<div class="fld"><label for="c-n">Course name</label><input id="c-n" class="in" value="Biology 101"></div>
+<div class="fld"><label for="c-i">Code &amp; instructor (optional)</label><input id="c-i" class="in" value="BIO 101 · Dr. Alvarez"></div>
+<div class="fld"><label>Colour</label>
+<div class="r" style="gap: 10px">
+<button class="sw" aria-label="Green, selected" style="background: #157A53; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #157A53"></button>
+<button class="sw" aria-label="Blue" style="background: #2560CC"></button>
+<button class="sw" aria-label="Purple" style="background: #7A4DF0"></button>
+<button class="sw" aria-label="Pink" style="background: #B0306F"></button>
+<button class="sw" aria-label="Orange" style="background: #B8452B"></button>
+<button class="sw" aria-label="Gold" style="background: #C98A00"></button>
+<button class="sw" aria-label="Teal" style="background: #0E7C86"></button>
+</div></div>
+<div class="sb"><p class="lbl">Exams</p><a href="#" style="font-size: 13px">+ Add exam</a></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px; padding: 14px">
+<div class="sb"><b style="font-size: 15px">Final exam</b><span class="st2" style="background: #3D1A9E; color: #fff">13 days</span></div>
+<div class="r" style="gap: 10px">
+<div class="r" style="flex: 1; gap: 8px; height: 46px; border-radius: 14px; background: #F6F2FF; padding: 0 12px; font-size: 14px; font-weight: 600"><svg class="i" style="width: 18px; height: 18px; color: #4A1FB8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"></path></svg>Mon, Dec 14</div>
+<div class="r" style="width: 112px; gap: 8px; height: 46px; border-radius: 14px; background: #F6F2FF; padding: 0 12px; font-size: 14px; font-weight: 600"><svg class="i" style="width: 18px; height: 18px; color: #4A1FB8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>9:00 AM</div>
+</div>
+</div>
+<div class="card r" style="padding: 14px; opacity: .75"><div style="flex: 1"><b style="font-size: 15px">Midterm</b><div class="sm">Oct 22 · Scored 84%</div></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Done</span></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 14px">
+<div class="sb"><div><b style="font-size: 14px">Add to study planner</b><div class="sm">Daily sessions until the exam</div></div><button class="tg" aria-label="Add to study planner, on"><span></span></button></div>
+<div class="sb"><div><b style="font-size: 14px">Countdown reminders</b><div class="sm">7, 3 and 1 day before</div></div><button class="tg" aria-label="Countdown reminders, on"><span></span></button></div>
+</div>
+<div style="flex: 1"></div>
+<button class="btn2" style="color: #B42318; border-color: #F6D2CF">Delete course</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">18 · Course hub</p>
+<div class="ph"><div class="sc" style="background: #F8F5FF"><div class="isl"></div>
+<div style="position: absolute; top: 0; left: 0; right: 0; height: 330px; background: #157A53; border-radius: 0 0 36px 36px"></div>
+<div class="bd" style="gap: 14px">
+<div class="sb"><button class="ib" style="background: rgba(255,255,255,.18); border: 0; color: #fff" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><button class="ib" style="background: rgba(255,255,255,.18); border: 0; color: #fff" aria-label="Edit course"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button></div>
+<div style="color: #fff"><div style="font-size: 13px; font-weight: 700; color: #CFF0E1">BIO 101 · Dr. Alvarez</div><h2 class="h1" style="color: #fff; font-size: 30px">Biology 101</h2></div>
+<div class="r" style="gap: 8px">
+<div style="flex: 1; background: rgba(255,255,255,.16); border-radius: 18px; padding: 10px 6px; text-align: center; color: #fff"><div style="font: 800 28px/1 'Plus Jakarta Sans', sans-serif">13</div><div style="font-size: 11px; font-weight: 700; color: #CFF0E1">DAYS</div></div>
+<div style="flex: 1; background: rgba(255,255,255,.16); border-radius: 18px; padding: 10px 6px; text-align: center; color: #fff"><div style="font: 800 28px/1 'Plus Jakarta Sans', sans-serif">04</div><div style="font-size: 11px; font-weight: 700; color: #CFF0E1">HOURS</div></div>
+<div style="flex: 1; background: rgba(255,255,255,.16); border-radius: 18px; padding: 10px 6px; text-align: center; color: #fff"><div style="font: 800 28px/1 'Plus Jakarta Sans', sans-serif">64%</div><div style="font-size: 11px; font-weight: 700; color: #CFF0E1">MASTERY</div></div>
+</div>
+<div style="font-size: 13px; font-weight: 600; color: #fff">Final exam · Mon, Dec 14 · 9:00 AM</div>
+<button class="btn" style="background: #fff; color: #2B1270; justify-content: space-between; padding: 0 8px 0 8px; box-shadow: 0 10px 24px rgba(31,17,71,.18)"><span style="width: 40px; height: 40px; border-radius: 999px; background: #F1EBFF; display: flex; align-items: center; justify-content: center"><dc-import name="Mascot" size="34" hint-size="34px,34px"></dc-import></span><span>Ask Tutor about Biology 101</span><span style="width: 40px; height: 40px; border-radius: 999px; background: #3D1A9E; color: #fff; display: flex; align-items: center; justify-content: center"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></span></button>
+<div class="sb"><p class="h2">Study sets</p><a href="#" style="font-size: 13px">Generate more</a></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div class="gi"><span style="color: #B0306F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v13H4z"></path><path d="M8 3h12v13"></path></svg></span><b style="font-size: 13px">Flashcards</b><span class="sm">3 decks</span></div>
+<div class="gi"><span style="color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></span><b style="font-size: 13px">Quizzes</b><span class="sm">4 · avg 81%</span></div>
+<div class="gi"><span style="color: #4A1FB8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><b style="font-size: 13px">Notes</b><span class="sm">6 docs</span></div>
+<div class="gi"><span style="color: #B8452B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span><b style="font-size: 13px">Tests</b><span class="sm">2 · avg 74%</span></div>
+<div class="gi"><span style="color: #157A53"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg></span><b style="font-size: 13px">Podcasts</b><span class="sm">2 episodes</span></div>
+<div class="gi"><span style="color: #8A5A00"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span><b style="font-size: 13px">Lessons</b><span class="sm">1 · 2/5 done</span></div>
+</div>
+<div class="sb"><p class="h2">Materials · 12</p><a href="#" style="font-size: 13px">View all</a></div>
+<div class="card r" style="padding: 12px"><span class="ft" style="background: #FDE3EE; color: #B0306F">PDF</span><div style="flex: 1"><b style="font-size: 14px">Lecture 12 – Cellular Respiration</b><div class="sm">Added today</div></div></div>
+</div>
+<div class="tb"><dc-import name="TabBar" active="courses" hint-size="390px,88px"></dc-import></div>
+</div></div></div>
+
+<div class="col"><p class="cpt">19 · Materials list</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div style="text-align: center"><p class="h2">Materials</p><span class="sm">Biology 101</span></div><button class="ib" style="background: #3D1A9E; color: #fff; border: 0" aria-label="Add material"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="r" style="gap: 8px; margin-right: -20px; overflow: hidden"><span class="chip on">All 12</span><span class="chip">PDFs 5</span><span class="chip">Slides 3</span><span class="chip">Audio 2</span><span class="chip">Video 1</span></div>
+<div class="card" style="padding: 0 16px; display: flex; flex-direction: column">
+<div class="ml"><span class="ft" style="background: #FDE3EE; color: #B0306F">PDF</span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Lecture 12 – Cellular Respiration</b><span class="sm">46 pages · Today</span></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Ready</span></div>
+<div class="ml"><span class="ft" style="background: #FFE9DC; color: #B8452B">PPT</span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Week 6 Slides – Krebs Cycle</b><span class="sm">32 slides · Today</span></div><span class="st2" style="background: #F1EBFF; color: #3D1A9E">64%</span></div>
+<div class="ml"><span class="ft" style="background: #FDE4E4; color: #C02B2B"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Lecture recording · Nov 30</b><span class="sm">51 min · 3 bookmarks</span></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Ready</span></div>
+<div class="ml"><span class="ft" style="background: #E1EBFD; color: #2560CC"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"></path><path d="M10 9l5 3-5 3z"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Krebs Cycle in 9 Minutes</b><span class="sm">YouTube · 9:12</span></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Ready</span></div>
+<div class="ml"><span class="ft" style="background: #FDE3EE; color: #B0306F">PDF</span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Ch. 9 – Photosynthesis (textbook)</b><span class="sm">28 pages · Nov 26</span></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Ready</span></div>
+<div class="ml"><span class="ft" style="background: #FFF0C7; color: #8A5A00"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v12H3z"></path><circle cx="12" cy="13" r="4"></circle></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Whiteboard – ATP synthase</b><span class="sm">Photo scan · Nov 24</span></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Ready</span></div>
+<div class="ml" style="border-bottom: 0"><span class="ft" style="background: #E1EBFD; color: #2560CC">DOC</span><div style="flex: 1; min-width: 0"><b style="font-size: 14px; display: block">Lab notes – Enzymes</b><span class="sm">4 pages · Nov 24</span></div><span class="st2" style="background: #DDF3EA; color: #0F4F36">Ready</span></div>
+</div>
+</div>
+<div class="tb"><dc-import name="TabBar" active="courses" hint-size="390px,88px"></dc-import></div>
+</div></div></div>
+
+<div class="col"><p class="cpt">20 · Material viewer</p>
+<div class="ph"><div class="sc" style="background: #EFEAF8"><div class="isl"></div><div class="bd" style="padding-bottom: 34px; gap: 12px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div style="text-align: center; min-width: 0"><p class="h2" style="font-size: 15px">Lecture 12 – Cellular Respiration</p><span class="sm">Page 14 of 46</span></div><button class="ib" aria-label="Search in document"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button></div>
+<div style="flex: 1; background: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(31,17,71,.12); padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; font-family: Georgia, serif; color: #222">
+<div style="font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #6E6790">BIO 101 · LECTURE 12</div>
+<div style="font-size: 20px; font-weight: 700">4.2 Glycolysis</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.6">Glycolysis is the first stage of cellular respiration and occurs in the <span style="background: #FFE89A">cytoplasm</span>. One molecule of glucose (6C) is split into two molecules of pyruvate (3C).</p>
+<div style="display: flex; align-items: center; gap: 6px; font: 700 10px 'Plus Jakarta Sans', sans-serif; margin: 6px 0">
+<span style="border: 1.5px solid #333; border-radius: 6px; padding: 6px 8px">Glucose</span><span>→</span><span style="border: 1.5px solid #333; border-radius: 6px; padding: 6px 8px">2 × G3P</span><span>→</span><span style="border: 1.5px solid #333; border-radius: 6px; padding: 6px 8px">2 Pyruvate</span>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 1.6"><b>Energy investment phase:</b> 2 ATP are consumed to phosphorylate glucose.</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.6"><b>Energy payoff phase:</b> <span style="background: #FFE89A">4 ATP and 2 NADH are produced</span>, giving a net gain of 2 ATP per glucose.</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.6">Glycolysis does not require oxygen, so it occurs in both aerobic and anaerobic conditions.</p>
+<div style="height: 8px; background: #EEE; border-radius: 4px; width: 90%"></div><div style="height: 8px; background: #EEE; border-radius: 4px; width: 75%"></div>
+</div>
+<div class="card" style="padding: 10px; border-radius: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<button style="border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #2B1270; padding: 6px 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Summarize</button>
+<button style="border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #2B1270; padding: 6px 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v13H4z"></path><path d="M8 3h12v13"></path></svg>Flashcards</button>
+<button style="border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #2B1270; padding: 6px 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg>Quiz</button>
+<button style="border: 0; background: #3D1A9E; border-radius: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #fff; padding: 6px 0"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Ask Tutor</button>
+</div>
+</div></div></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2402,"height":1110}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

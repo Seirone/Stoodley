@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign up, onboarding questions and paywall</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.sec{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#E9E0FF;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;gap:32px}
+.hdr{display:flex;align-items:center;gap:16px}
+.st{font:800 36px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0;color:#2B1270}
+.sd{margin:4px 0 0;color:#5F5880;font-size:16px}
+.rw{display:flex;gap:56px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.cpt{font-size:15px;font-weight:700;color:#5F5880;margin:0}
+.ph{width:410px;height:864px;box-sizing:border-box;padding:10px;border-radius:60px;background:#D7C9FB;box-shadow:inset 0 0 0 2px #EDE6FF,0 30px 60px rgba(74,31,184,.18)}
+.sc{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:linear-gradient(180deg,#ECE3FF 0%,#F8F5FF 34%,#FFFFFF 100%)}
+.isl{position:absolute;top:11px;left:135px;width:120px;height:34px;border-radius:20px;background:#120A2E;z-index:9}
+.bd{position:absolute;top:0;left:0;right:0;bottom:0;padding:62px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.h1{font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.p{margin:0;font-size:14px;line-height:1.5;color:#5F5880}
+.sm{font-size:12px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(74,31,184,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;width:100%;flex:none}
+.btn2{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;width:100%;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 14px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.on{background:#3D1A9E;color:#fff;border-color:#3D1A9E}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:700;color:#2B1270}
+.in{height:52px;border-radius:16px;border:1.5px solid #E2D8FB;background:#fff;padding:0 16px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:#1F1147;box-sizing:border-box;width:100%}
+.prog{display:flex;gap:6px;flex:1}
+.prog div{height:6px;border-radius:6px;background:#E2D8FB;flex:1}
+.prog .d{background:#3D1A9E}
+.opt{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #EEE7FF;border-radius:20px;padding:14px 16px;font:600 15px 'Plus Jakarta Sans',sans-serif;color:#1F1147;text-align:left;width:100%}
+.opt.sel{border-color:#3D1A9E;background:#F4EFFF;box-shadow:0 0 0 3px rgba(122,77,240,.15)}
+.oi{width:42px;height:42px;border-radius:14px;background:#F1EBFF;color:#4A1FB8;display:flex;align-items:center;justify-content:center;flex:none}
+.rad{width:22px;height:22px;border-radius:999px;border:2px solid #D2C5F5;box-sizing:border-box;margin-left:auto;flex:none}
+.rad.y{border:7px solid #3D1A9E}
+.chk{width:24px;height:24px;border-radius:8px;background:#3D1A9E;color:#fff;display:flex;align-items:center;justify-content:center;margin-left:auto;flex:none}
+.chk.n{background:#fff;border:2px solid #D2C5F5;box-sizing:border-box}
+.or{display:flex;align-items:center;gap:12px;color:#6E6790;font-size:13px;font-weight:600}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#E2D8FB}
+.tr{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;padding:10px 0;border-top:1px solid #F0EAFF;font-size:13px}
+.tr span:nth-child(2),.tr span:nth-child(3){text-align:center}
+</style>
+</helmet>
+<div class="sec" style="width: 2868px; height: 1110px">
+<div class="hdr">
+<dc-import name="Mascot" size="64" hint-size="64px,64px"></dc-import>
+<div><h1 class="st">Sign up, onboarding &amp; paywall</h1><p class="sd">Account, three quick questions to personalise study plans, then Free vs Pro.</p></div>
+</div>
+<div class="rw">
+
+<div class="col"><p class="cpt">05 · Sign up</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><dc-import name="Wordmark" size="24" hint-size="120px,46px"></dc-import><span style="width: 44px"></span></div>
+<div><h2 class="h1">Create your account</h2><p class="p" style="margin-top: 6px">Free forever. Upgrade any time.</p></div>
+<button class="btn2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.2 1.6-.5 3-1.6 4-1 .9-2.3 1.4-3.5 1.3-.2-1.5.6-3 1.6-3.9 1-.9 2.3-1.4 3.5-1.4z"></path><path d="M19 17c-.8 1.8-2 4-3.6 4-1.4 0-1.8-.9-3.4-.9s-2.1.9-3.4.9C6.8 21 4 16.8 4 13c0-3 2-5 4.2-5 1.4 0 2.5.9 3.4.9.8 0 2.2-1 3.8-.9 1.2 0 2.7.6 3.6 1.9-3 1.7-2.5 6-0 7.1z"></path></svg>Continue with Apple</button>
+<button class="btn2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 12h8"></path></svg>Continue with Google</button>
+<div class="or">or with email</div>
+<div class="fld"><label for="su-n">Full name</label><input id="su-n" class="in" value="Maya Reyes"></div>
+<div class="fld"><label for="su-e">Email</label><input id="su-e" class="in" value="maya.reyes@university.edu"></div>
+<div class="fld"><label for="su-p">Password</label><input id="su-p" class="in" type="password" value="studyhard2026"></div>
+<button class="btn" style="margin-top: 4px">Create account</button>
+<p class="p" style="text-align: center; font-size: 13px">Already have an account? <a href="#">Log in</a></p>
+<p class="sm" style="text-align: center; margin: 0">By continuing you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">06 · Log in</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div style="display: flex; justify-content: center; padding-top: 24px"><dc-import name="Mascot" size="120" hint-size="120px,120px"></dc-import></div>
+<div style="text-align: center"><h2 class="h1">Welcome back!</h2><p class="p" style="margin-top: 6px">Your streak missed you. Let's keep it going.</p></div>
+<div class="fld"><label for="li-e">Email</label><input id="li-e" class="in" value="maya.reyes@university.edu"></div>
+<div class="fld"><label for="li-p">Password</label><input id="li-p" class="in" type="password" value="studyhard2026"></div>
+<div style="text-align: right"><a href="#" style="font-size: 13px">Forgot password?</a></div>
+<button class="btn">Log in</button>
+<div class="or">or</div>
+<div style="display: flex; gap: 12px"><button class="btn2">Apple</button><button class="btn2">Google</button></div>
+<div style="flex: 1"></div>
+<p class="p" style="text-align: center; font-size: 13px">New to Stoodley? <a href="#">Create an account</a></p>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">07 · Question 1 · School level</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="r"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div class="prog"><div class="d"></div><div></div><div></div></div><span class="sm" style="font-weight: 700">1/3</span></div>
+<div class="r" style="align-items: flex-end"><dc-import name="Mascot" size="72" hint-size="72px,72px"></dc-import><div class="card" style="padding: 12px 14px; border-radius: 18px 18px 18px 4px; font-size: 14px; font-weight: 600">Hi Maya! A few quick questions so I can build your plan.</div></div>
+<h2 class="h1">Where are you studying?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="opt"><span class="oi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11"></path><path d="M10 21v-5h4v5"></path></svg></span>High school<span class="rad"></span></button>
+<button class="opt sel"><span class="oi" style="background: #3D1A9E; color: #fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span>College / University<span class="rad y"></span></button>
+<button class="opt"><span class="oi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path></svg></span>Graduate school<span class="rad"></span></button>
+<button class="opt"><span class="oi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg></span>Professional certification<span class="rad"></span></button>
+<button class="opt"><span class="oi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg></span>Something else<span class="rad"></span></button>
+</div>
+<div style="flex: 1"></div>
+<button class="btn">Continue</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">08 · Question 2 · Subjects</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="r"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div class="prog"><div class="d"></div><div class="d"></div><div></div></div><span class="sm" style="font-weight: 700">2/3</span></div>
+<div><h2 class="h1">Which subjects are you taking?</h2><p class="p" style="margin-top: 6px">Pick all that apply. You can add courses later.</p></div>
+<div class="r" style="height: 48px; border-radius: 999px; background: #fff; border: 1.5px solid #E2D8FB; padding: 0 16px; color: #6E6790; font-size: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Search subjects</div>
+<div class="wrap">
+<span class="chip on"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Biology</span>
+<span class="chip on"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Calculus</span>
+<span class="chip">Chemistry</span>
+<span class="chip">Physics</span>
+<span class="chip on"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Psychology</span>
+<span class="chip on"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>World History</span>
+<span class="chip">Economics</span>
+<span class="chip">Computer Science</span>
+<span class="chip">Statistics</span>
+<span class="chip">Literature</span>
+<span class="chip">Nursing</span>
+<span class="chip">Spanish</span>
+<span class="chip">Philosophy</span>
+<span class="chip">Accounting</span>
+<span class="chip">Law</span>
+<span class="chip" style="border-style: dashed; color: #4A1FB8"><svg class="i" style="width: 16px; height: 16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add another</span>
+</div>
+<div style="flex: 1"></div>
+<p class="sm" style="text-align: center; margin: 0; font-weight: 600">4 subjects selected</p>
+<button class="btn">Continue</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">09 · Question 3 · Goals</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd">
+<div class="r"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div class="prog"><div class="d"></div><div class="d"></div><div class="d"></div></div><span class="sm" style="font-weight: 700">3/3</span></div>
+<div><h2 class="h1">What are your goals?</h2><p class="p" style="margin-top: 6px">We'll tune your study plan around them.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button class="opt sel"><span class="oi" style="background: #3D1A9E; color: #fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span>Ace my upcoming exams<span class="chk"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button>
+<button class="opt sel"><span class="oi" style="background: #3D1A9E; color: #fff"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg></span>Keep up with lectures<span class="chk"><svg class="i" style="width: 14px; height: 14px; stroke-width: 3" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span></button>
+<button class="opt"><span class="oi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></span>Understand tough topics<span class="chk n"></span></button>
+<button class="opt"><span class="oi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"></path></svg></span>Build a daily study habit<span class="chk n"></span></button>
+</div>
+<p style="margin: 6px 0 0; font-size: 15px; font-weight: 800; color: #2B1270">Daily study goal</p>
+<div style="display: flex; background: #EFE9FF; border-radius: 999px; padding: 4px; gap: 4px">
+<button style="flex: 1; height: 42px; border: 0; border-radius: 999px; background: transparent; font: 700 14px 'Plus Jakarta Sans', sans-serif; color: #5F5880">15 min</button>
+<button style="flex: 1; height: 42px; border: 0; border-radius: 999px; background: #3D1A9E; font: 700 14px 'Plus Jakarta Sans', sans-serif; color: #fff">30 min</button>
+<button style="flex: 1; height: 42px; border: 0; border-radius: 999px; background: transparent; font: 700 14px 'Plus Jakarta Sans', sans-serif; color: #5F5880">45 min</button>
+<button style="flex: 1; height: 42px; border: 0; border-radius: 999px; background: transparent; font: 700 14px 'Plus Jakarta Sans', sans-serif; color: #5F5880">1 hr</button>
+</div>
+<div style="flex: 1"></div>
+<button class="btn">Build my plan</button>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">10 · Paywall · Free vs Pro</p>
+<div class="ph"><div class="sc" style="background: linear-gradient(180deg,#D9C8FF 0%,#EFE8FF 36%,#FFFFFF 100%)"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><span style="width: 44px"></span><span style="background: #F5B81C; color: #2A0F5C; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px">STOODLEY PRO</span><button class="ib" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center"><dc-import name="Mascot" size="92" hint-size="92px,92px"></dc-import><h2 class="h1">Study without limits</h2><p class="p">Unlimited uploads, podcasts and an always-on tutor.</p></div>
+<div class="card" style="padding: 6px 16px 4px">
+<div class="tr" style="border-top: 0; font-weight: 800; color: #2B1270"><span></span><span>Free</span><span style="color: #4A1FB8">Pro</span></div>
+<div class="tr"><span>Courses</span><span>2</span><span style="font-weight: 700">Unlimited</span></div>
+<div class="tr"><span>Uploads / month</span><span>5</span><span style="font-weight: 700">Unlimited</span></div>
+<div class="tr"><span>Flashcards &amp; quizzes</span><span>Basic</span><span style="font-weight: 700">Unlimited</span></div>
+<div class="tr"><span>AI Tutor chat</span><span>10 / day</span><span style="font-weight: 700">Unlimited</span></div>
+<div class="tr"><span>Podcasts &amp; written tests</span><span aria-label="Not included">—</span><span style="font-weight: 700; color: #157A53">Included</span></div>
+<div class="tr"><span>Lecture recording</span><span>30 min</span><span style="font-weight: 700">Unlimited</span></div>
+</div>
+<div style="display: flex; gap: 10px">
+<div style="flex: 1; border: 2.5px solid #3D1A9E; background: #F4EFFF; border-radius: 20px; padding: 12px 14px; position: relative"><span style="position: absolute; top: -11px; left: 12px; background: #3D1A9E; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px">BEST VALUE</span><div style="font-weight: 800; font-size: 15px">Yearly</div><div class="sm" style="font-weight: 600">[YOUR PRICE] / year</div></div>
+<div style="flex: 1; border: 1.5px solid #E2D8FB; background: #fff; border-radius: 20px; padding: 12px 14px"><div style="font-weight: 800; font-size: 15px">Monthly</div><div class="sm" style="font-weight: 600">[YOUR PRICE] / month</div></div>
+</div>
+<button class="btn">Continue with Pro</button>
+<div class="sb" style="justify-content: center; gap: 18px; font-size: 12px"><a href="#">Stay on Free</a><a href="#">Restore</a><a href="#">Terms</a></div>
+</div></div></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2868,"height":1110}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

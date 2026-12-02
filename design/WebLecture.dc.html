@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoodley web · Lecture notes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#F8F5FF}
+.side{flex:1 1 240px;background:#EFE8FF;border-right:1px solid #E4DAFF}
+.main{flex:999 1 560px;min-width:0;padding:24px clamp(16px,3vw,32px) 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px}
+.sm{font-size:13px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(74,31,184,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;white-space:nowrap}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;white-space:nowrap}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:40px;height:40px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.split{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.left{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.right{flex:1.4 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.tabs{display:flex;gap:4px;background:#EFE9FF;border-radius:999px;padding:4px;align-self:flex-start;flex-wrap:wrap}
+.tabs button{height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#5F5880}
+.tabs .s{background:#fff;color:#2B1270;box-shadow:0 1px 4px rgba(31,17,71,.12)}
+.tr{display:flex;gap:12px;font-size:14px;line-height:1.55;padding:8px 10px;border-radius:14px}
+.ts{font-size:12px;font-weight:800;color:#5F5880;flex:none;width:44px;padding-top:2px}
+.bm{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#6B4600;background:#FFF0C7;border-radius:999px;padding:5px 10px}
+.nh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:#2B1270}
+.tsb{font-size:12px;font-weight:800;color:#3D1A9E;background:#F1EBFF;border-radius:999px;padding:3px 9px}
+.bul{display:flex;gap:10px;font-size:15px;line-height:1.55;color:#2B2550}
+.bul::before{content:"";width:7px;height:7px;border-radius:999px;background:#8B45F5;flex:none;margin-top:8px}
+.wv{display:flex;align-items:center;gap:3px;height:48px;flex:1;min-width:0;overflow:hidden}
+.wv span{width:4px;border-radius:4px;background:#C9B8F5;flex:none}
+.wv .p{background:#3D1A9E}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="WebSidebar" active="lectures" hint-size="100%,1000px"></dc-import></div>
+<main class="main">
+<div class="sb">
+<div><div class="r sm" style="font-weight: 700; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 4px; background: #2560CC"></span>Calculus I · Tue, Dec 1 · 52 min · recorded live</div><h1 style="font: 800 30px/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -.025em; margin: 4px 0 0; color: #2B1270">Lecture 14 – Related Rates</h1></div>
+<div class="r" style="gap: 8px; flex-wrap: wrap"><button class="btn2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"></path></svg>Export</button><button class="btn" style="background: #D23B3B"><span style="width: 10px; height: 10px; border-radius: 999px; background: #fff"></span>Record new lecture</button></div>
+</div>
+<div class="card r" style="padding: 14px 18px; gap: 14px; flex-wrap: wrap">
+<button class="ib" style="width: 48px; height: 48px; background: #3D1A9E; color: #fff; border: 0" aria-label="Play recording"><svg class="i" style="fill: currentColor; stroke: none" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+<span class="sm" style="font-weight: 800; color: #1F1147">31:44</span>
+<div class="wv"><span class="p" style="height: 14px"></span><span class="p" style="height: 26px"></span><span class="p" style="height: 34px"></span><span class="p" style="height: 20px"></span><span class="p" style="height: 40px"></span><span class="p" style="height: 28px"></span><span class="p" style="height: 16px"></span><span class="p" style="height: 32px"></span><span class="p" style="height: 44px"></span><span class="p" style="height: 22px"></span><span class="p" style="height: 30px"></span><span class="p" style="height: 36px"></span><span class="p" style="height: 18px"></span><span class="p" style="height: 26px"></span><span class="p" style="height: 40px"></span><span class="p" style="height: 24px"></span><span class="p" style="height: 30px"></span><span class="p" style="height: 14px"></span><span class="p" style="height: 34px"></span><span class="p" style="height: 22px"></span><span class="p" style="height: 38px"></span><span class="p" style="height: 26px"></span><span class="p" style="height: 18px"></span><span class="p" style="height: 30px"></span><span class="p" style="height: 42px"></span><span style="height: 24px"></span><span style="height: 32px"></span><span style="height: 16px"></span><span style="height: 36px"></span><span style="height: 22px"></span><span style="height: 28px"></span><span style="height: 40px"></span><span style="height: 20px"></span><span style="height: 30px"></span><span style="height: 14px"></span><span style="height: 34px"></span><span style="height: 24px"></span><span style="height: 38px"></span><span style="height: 18px"></span><span style="height: 28px"></span><span style="height: 22px"></span><span style="height: 32px"></span><span style="height: 16px"></span><span style="height: 26px"></span><span style="height: 36px"></span><span style="height: 20px"></span><span style="height: 30px"></span><span style="height: 12px"></span><span style="height: 24px"></span><span style="height: 18px"></span><span style="height: 28px"></span><span style="height: 14px"></span><span style="height: 22px"></span><span style="height: 10px"></span></div>
+<span class="sm" style="font-weight: 800">52:10</span>
+<span style="font-size: 13px; font-weight: 800; background: #F1EBFF; color: #3D1A9E; padding: 6px 12px; border-radius: 999px">1.5×</span>
+</div>
+<div class="split">
+<section class="left" aria-label="Transcript">
+<div class="card" style="display: flex; flex-direction: column; gap: 6px; padding: 16px">
+<div class="sb" style="padding: 0 4px 8px"><b style="font-size: 16px">Transcript</b><span class="sm" style="font-weight: 700">Search · 2 bookmarks</span></div>
+<div class="tr"><span class="ts">28:40</span><span style="color: #4A4468">Here's a classic one. A 10-foot ladder leans against a wall, and the base slides away at 2 feet per second.</span></div>
+<div class="tr"><span class="ts">31:02</span><span style="color: #4A4468">We want dy/dt when the base is 6 feet from the wall. First, the relationship: x² + y² = 100.</span></div>
+<div class="tr" style="background: #F1EBFF"><span class="ts" style="color: #3D1A9E">31:44</span><span style="font-weight: 600">Remember to differentiate before you plug in numbers. This will be on the exam, I promise.</span></div>
+<div style="padding: 0 10px"><span class="bm"><svg class="i" style="width: 14px; height: 14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Bookmark · Exam hint</span></div>
+<div class="tr"><span class="ts">32:05</span><span style="color: #4A4468">So 2x dx/dt + 2y dy/dt = 0. When x is 6, y is 8…</span></div>
+<div class="tr"><span class="ts">33:20</span><span style="color: #4A4468">…which gives dy/dt = −1.5 feet per second. The top is sliding down.</span></div>
+</div>
+</section>
+<section class="right" aria-label="Lecture notes">
+<div class="tabs"><button class="s">Notes</button><button>Flashcards · 24</button><button>Quiz · 10</button><button>Summary</button></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="nh">1. The related-rates method<span class="tsb">04:12</span></div>
+<div class="bul">Write an equation relating the changing quantities.</div>
+<div class="bul">Differentiate both sides with respect to time t (implicit differentiation).</div>
+<div class="bul">Substitute known values <b>after</b> differentiating, then solve for the unknown rate.</div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="nh">2. Sliding ladder example<span class="tsb">28:40</span></div>
+<div style="background: #F6F2FF; border-radius: 16px; padding: 14px 16px; font: 700 15px/1.8 'Plus Jakarta Sans', sans-serif; color: #2B1270">x² + y² = 100<br>2x · dx/dt + 2y · dy/dt = 0<br>dy/dt = −(6 · 2) / 8 = −1.5 ft/s</div>
+<span class="bm" style="align-self: flex-start"><svg class="i" style="width: 14px; height: 14px" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>31:44 · Exam hint from Prof. Okafor</span>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="nh">3. Expanding circle<span class="tsb">38:05</span></div>
+<div class="bul">A = πr², so dA/dt = 2πr · dr/dt.</div>
+<div class="bul">Watch units: the area rate is in square units per second.</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoodley web · PDF notes</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#F8F5FF}
+.side{flex:1 1 240px;background:#EFE8FF;border-right:1px solid #E4DAFF}
+.main{flex:999 1 560px;min-width:0;padding:24px clamp(16px,3vw,40px) 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px}
+.h1{font:800 30px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.h2{font:800 18px/1.3 'Plus Jakarta Sans',sans-serif;margin:0;color:#1F1147}
+.p{margin:0;font-size:15px;line-height:1.6;color:#3E3863}
+.sm{font-size:13px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(74,31,184,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:0;font:700 14px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;white-space:nowrap}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 14px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;white-space:nowrap}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:40px;height:40px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.split{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+.pdf{flex:1 1 380px;min-width:0;background:#EAE5F5;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.notes{flex:1.3 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.pg{background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(31,17,71,.12);padding:28px;font-family:Georgia,serif;color:#222;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:4px;background:#EFE9FF;border-radius:999px;padding:4px;align-self:flex-start;flex-wrap:wrap}
+.tabs button{height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;font:700 14px 'Plus Jakarta Sans',sans-serif;color:#5F5880}
+.tabs .s{background:#fff;color:#2B1270;box-shadow:0 1px 4px rgba(31,17,71,.12)}
+.bul{display:flex;gap:10px;font-size:15px;line-height:1.55;color:#2B2550}
+.bul::before{content:"";width:7px;height:7px;border-radius:999px;background:#8B45F5;flex:none;margin-top:8px}
+.kt{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.kt div{background:#F6F2FF;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.secn{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #F0EAFF;font-size:15px;font-weight:700}
+.num{width:28px;height:28px;border-radius:999px;background:#F1EBFF;color:#3D1A9E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.mp{background:#3D1A9E;border-radius:24px;padding:12px 16px;display:flex;align-items:center;gap:14px;color:#fff;flex-wrap:wrap}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="WebSidebar" active="library" hint-size="100%,1000px"></dc-import></div>
+<main class="main">
+<div class="sb">
+<div><div class="r sm" style="font-weight: 700; gap: 8px"><a href="WebCourse.dc.html" style="color: #5F5880">Biology 101</a><span aria-hidden="true">/</span><span>Notes</span></div><h1 class="h1" style="margin-top: 4px">Cellular Respiration</h1></div>
+<div class="r" style="flex-wrap: wrap; gap: 8px"><button class="btn2"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v13H4z"></path><path d="M8 3h12v13"></path></svg>Flashcards</button><a href="WebQuiz.dc.html" class="btn2"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg>Quiz me</a><a href="WebTutor.dc.html" class="btn"><svg class="i" style="width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Ask Tutor</a></div>
+</div>
+<div class="split">
+<section class="pdf" aria-label="Source PDF">
+<div class="sb"><div class="r" style="gap: 8px"><span style="width: 32px; height: 32px; border-radius: 10px; background: #FDE3EE; color: #B0306F; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center">PDF</span><b style="font-size: 14px">Lecture 12 – Cellular Respiration.pdf</b></div><span class="sm" style="font-weight: 700">Page 14 / 46</span></div>
+<div class="pg">
+<div style="font: 700 11px 'Plus Jakarta Sans', sans-serif; color: #6E6790">BIO 101 · LECTURE 12</div>
+<div style="font-size: 24px; font-weight: 700">4.2 Glycolysis</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">Glycolysis is the first stage of cellular respiration and occurs in the <span style="background: #FFE89A">cytoplasm</span>. One molecule of glucose (6C) is split into two molecules of pyruvate (3C).</p>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 700 12px 'Plus Jakarta Sans', sans-serif"><span style="border: 1.5px solid #333; border-radius: 6px; padding: 8px 10px">Glucose</span><span aria-hidden="true">→</span><span style="border: 1.5px solid #333; border-radius: 6px; padding: 8px 10px">2 × G3P</span><span aria-hidden="true">→</span><span style="border: 1.5px solid #333; border-radius: 6px; padding: 8px 10px">2 Pyruvate</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.7"><b>Energy investment phase:</b> 2 ATP are consumed to phosphorylate glucose.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7"><b>Energy payoff phase:</b> <span style="background: #FFE89A">4 ATP and 2 NADH are produced</span>, giving a net gain of 2 ATP per glucose.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7">Glycolysis does not require oxygen, so it occurs in both aerobic and anaerobic conditions.</p>
+</div>
+<div class="r" style="justify-content: center; gap: 8px"><button class="ib" aria-label="Previous page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><button class="ib" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span class="sm" style="font-weight: 800">110%</span><button class="ib" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="ib" aria-label="Next page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></div>
+</section>
+<section class="notes" aria-label="Study notes">
+<div class="tabs"><button class="s">Summary</button><button>Key terms · 12</button><button>Sections · 4</button></div>
+<div class="card" style="background: #F6F2FF; border-color: #E8DEFF; display: flex; flex-direction: column; gap: 10px">
+<div class="r" style="gap: 8px"><dc-import name="Mascot" size="34" hint-size="34px,34px"></dc-import><b style="font-size: 15px">In short</b></div>
+<p class="p">Cells break down glucose to make ATP in three stages: glycolysis in the cytoplasm, the Krebs cycle in the mitochondrial matrix, and the electron transport chain on the inner mitochondrial membrane. Oxygen is the final electron acceptor; without it, cells fall back on fermentation.</p>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h2">Key points</h2>
+<div class="bul">Glycolysis nets 2 ATP and 2 NADH per glucose, with no oxygen needed.</div>
+<div class="bul">Each turn of the Krebs cycle yields 3 NADH, 1 FADH₂ and 1 ATP; it turns twice per glucose.</div>
+<div class="bul">The electron transport chain produces about 26–28 ATP by oxidative phosphorylation.</div>
+</div>
+<div class="kt">
+<div><b style="font-size: 15px">ATP</b><span class="sm">Energy currency of the cell.</span></div>
+<div><b style="font-size: 15px">NADH</b><span class="sm">Electron carrier feeding the ETC.</span></div>
+<div><b style="font-size: 15px">Pyruvate</b><span class="sm">3-carbon product of glycolysis.</span></div>
+</div>
+<div class="mp">
+<button class="ib" style="width: 44px; height: 44px; background: #fff; color: #3D1A9E; border: 0" aria-label="Play podcast"><svg class="i" style="fill: currentColor; stroke: none" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+<div style="flex: 1 1 160px; min-width: 0"><b style="font-size: 14px">Listen: Cellular Respiration, Explained</b><div style="font-size: 12px; color: #D9CCFF">Podcast · Sam &amp; Jo · 3:42 / 10:15</div><div style="height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); margin-top: 6px"><div style="width: 36%; height: 4px; border-radius: 4px; background: #F5B81C"></div></div></div>
+<span style="font-size: 13px; font-weight: 800; background: rgba(255,255,255,.16); padding: 6px 12px; border-radius: 999px">1.25×</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

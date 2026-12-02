@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Library, notes and flashcards</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.sec{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#E9E0FF;box-sizing:border-box;padding:56px 64px;display:flex;flex-direction:column;gap:32px}
+.hdr{display:flex;align-items:center;gap:16px}
+.st{font:800 36px/1.1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0;color:#2B1270}
+.sd{margin:4px 0 0;color:#5F5880;font-size:16px}
+.rw{display:flex;gap:56px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:14px;flex:none}
+.cpt{font-size:15px;font-weight:700;color:#5F5880;margin:0}
+.ph{width:410px;height:864px;box-sizing:border-box;padding:10px;border-radius:60px;background:#D7C9FB;box-shadow:inset 0 0 0 2px #EDE6FF,0 30px 60px rgba(74,31,184,.18)}
+.sc{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:linear-gradient(180deg,#ECE3FF 0%,#F8F5FF 34%,#FFFFFF 100%)}
+.isl{position:absolute;top:11px;left:135px;width:120px;height:34px;border-radius:20px;background:#120A2E;z-index:9}
+.bd{position:absolute;top:0;left:0;right:0;bottom:0;padding:62px 20px 104px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.tb{position:absolute;left:0;bottom:0;z-index:4}
+.h1{font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.025em;margin:0;color:#2B1270}
+.h2{font:800 17px/1.3 'Plus Jakarta Sans',sans-serif;margin:0;color:#1F1147}
+.p{margin:0;font-size:14px;line-height:1.55;color:#4A4468}
+.sm{font-size:12px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:16px;box-shadow:0 8px 24px rgba(74,31,184,.06)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;width:100%;flex:none}
+.btn2{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 15px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;width:100%;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid #E6DDFB;font:600 13px 'Plus Jakarta Sans',sans-serif;color:#2B1270;white-space:nowrap}
+.on{background:#3D1A9E;color:#fff;border-color:#3D1A9E}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:8px;border-radius:8px;background:#EDE6FF;overflow:hidden;flex:1}
+.tile{width:44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5F5880;margin:0}
+.li{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border:1px solid #EEE7FF;border-radius:20px}
+.ty{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.seg{display:flex;background:#EFE9FF;border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;height:38px;border:0;border-radius:999px;background:transparent;font:700 13px 'Plus Jakarta Sans',sans-serif;color:#5F5880}
+.seg .s{background:#fff;color:#2B1270;box-shadow:0 1px 4px rgba(31,17,71,.12)}
+.bul{display:flex;gap:10px;font-size:14px;line-height:1.5;color:#2B2550}
+.bul::before{content:"";width:7px;height:7px;border-radius:999px;background:#8B45F5;flex:none;margin-top:7px}
+.kt{flex:none;width:150px;background:#F6F2FF;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.secr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #F0EAFF;font-size:14px;font-weight:700}
+.num{width:28px;height:28px;border-radius:999px;background:#F1EBFF;color:#3D1A9E;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.fc{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid #F0EAFF}
+.dotk{width:10px;height:10px;border-radius:999px;flex:none}
+</style>
+</helmet>
+<div class="sec" style="width: 1936px; height: 1110px">
+<div class="hdr">
+<dc-import name="Mascot" size="64" hint-size="64px,64px"></dc-import>
+<div><h1 class="st">Library, notes &amp; flashcards</h1><p class="sd">Everything generated in one place, the PDF summarizer's structured notes, and flashcard study.</p></div>
+</div>
+<div class="rw">
+
+<div class="col"><p class="cpt">21 · Library</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="gap: 14px">
+<div class="sb"><h2 class="h1">Library</h2><button class="ib" aria-label="Sort and filter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg></button></div>
+<div class="r" style="height: 48px; border-radius: 999px; background: #fff; border: 1.5px solid #E2D8FB; padding: 0 16px; color: #6E6790; font-size: 14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Search 64 study items</div>
+<div class="r" style="gap: 8px; margin-right: -20px; overflow: hidden"><span class="chip on">All</span><span class="chip">Notes</span><span class="chip">Flashcards</span><span class="chip">Quizzes</span><span class="chip">Tests</span><span class="chip">Podcasts</span></div>
+<div class="sb"><p class="lbl">Recent</p><span class="sm" style="font-weight: 700">All courses</span></div>
+<div class="li"><span class="tile" style="background: #FDE3EE; color: #B0306F"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v13H4z"></path><path d="M8 3h12v13"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px">Krebs Cycle</b><div class="sm">Biology 101 · 40 cards · 45% known</div></div><span class="ty" style="background: #FDE3EE; color: #8E2259">Cards</span></div>
+<div class="li"><span class="tile" style="background: #F1EBFF; color: #4A1FB8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px">Cellular Respiration</b><div class="sm">Biology 101 · 4 sections · 12 terms</div></div><span class="ty" style="background: #F1EBFF; color: #3D1A9E">Notes</span></div>
+<div class="li"><span class="tile" style="background: #E1EBFD; color: #2560CC"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px">Derivative Rules</b><div class="sm">Calculus I · 15 Qs · best 80%</div></div><span class="ty" style="background: #E1EBFD; color: #1D4FA8">Quiz</span></div>
+<div class="li"><span class="tile" style="background: #DDF3EA; color: #157A53"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px">Cellular Respiration, Explained</b><div class="sm">Biology 101 · 10 min episode</div></div><span class="ty" style="background: #DDF3EA; color: #0F4F36">Podcast</span></div>
+<div class="li"><span class="tile" style="background: #FFE9DC; color: #B8452B"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px">Electron Transport Chain</b><div class="sm">Biology 101 · 5 questions · 74%</div></div><span class="ty" style="background: #FFE9DC; color: #8F3520">Test</span></div>
+<div class="li"><span class="tile" style="background: #FFF0C7; color: #8A5A00"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg></span><div style="flex: 1; min-width: 0"><b style="font-size: 14px">How Memory Works</b><div class="sm">Intro to Psychology · lesson 2/5</div></div><span class="ty" style="background: #FFF0C7; color: #6B4600">Lesson</span></div>
+</div>
+<div class="tb"><dc-import name="TabBar" active="library" hint-size="390px,88px"></dc-import></div>
+</div></div></div>
+
+<div class="col"><p class="cpt">22 · Notes viewer (PDF summary)</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="padding-bottom: 34px; gap: 14px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><div class="r" style="gap: 8px"><button class="ib" aria-label="Listen as podcast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"></path></svg></button><button class="ib" aria-label="Share"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 14v6h16v-6"></path></svg></button></div></div>
+<div><span class="sm" style="font-weight: 700">Biology 101 · from Lecture 12 PDF</span><h2 class="h1" style="font-size: 26px; margin-top: 4px">Cellular Respiration</h2></div>
+<div class="seg"><button class="s">Summary</button><button>Key terms</button><button>Sections</button></div>
+<div class="card" style="display: flex; flex-direction: column; gap: 10px; background: #F6F2FF; border-color: #E8DEFF">
+<div class="r" style="gap: 8px"><dc-import name="Mascot" size="30" hint-size="30px,30px"></dc-import><b style="font-size: 14px">In short</b></div>
+<p class="p">Cells break down glucose to make ATP in three stages: glycolysis in the cytoplasm, the Krebs cycle in the mitochondrial matrix, and the electron transport chain on the inner membrane. Oxygen is the final electron acceptor.</p>
+</div>
+<p class="lbl">Key points</p>
+<div class="bul">Glycolysis nets 2 ATP and 2 NADH per glucose, no oxygen needed.</div>
+<div class="bul">Each turn of the Krebs cycle yields 3 NADH, 1 FADH₂ and 1 ATP.</div>
+<div class="bul">The ETC produces about 26–28 ATP by oxidative phosphorylation.</div>
+<div class="sb"><p class="lbl">Key terms</p><a href="#" style="font-size: 13px">All 12</a></div>
+<div class="r" style="gap: 10px; margin-right: -20px; overflow: hidden; align-items: stretch">
+<div class="kt"><b style="font-size: 14px">ATP</b><span class="sm">The cell's energy currency, released by breaking phosphate bonds.</span></div>
+<div class="kt"><b style="font-size: 14px">NADH</b><span class="sm">Electron carrier that feeds the electron transport chain.</span></div>
+<div class="kt"><b style="font-size: 14px">Pyruvate</b><span class="sm">3-carbon product of glycolysis.</span></div>
+</div>
+<div style="flex: 1"></div>
+<div class="r" style="gap: 8px"><button class="btn2" style="height: 48px; font-size: 14px">Make flashcards</button><button class="btn" style="height: 48px; font-size: 14px">Quiz me</button></div>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">23 · Flashcard deck overview</p>
+<div class="ph"><div class="sc"><div class="isl"></div><div class="bd" style="padding-bottom: 34px; gap: 14px">
+<div class="sb"><button class="ib" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><button class="ib" aria-label="More options"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button></div>
+<div style="position: relative; height: 150px">
+<div style="position: absolute; left: 34px; right: 34px; top: 0; height: 130px; border-radius: 24px; background: #D9C8FF; transform: rotate(-4deg)"></div>
+<div style="position: absolute; left: 22px; right: 22px; top: 8px; height: 134px; border-radius: 24px; background: #3D1A9E; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; box-sizing: border-box">
+<div><span style="font-size: 12px; font-weight: 700; color: #D9CCFF">Biology 101</span><div style="font: 800 24px/1.15 'Plus Jakarta Sans', sans-serif">Krebs Cycle</div><span style="font-size: 13px; color: #D9CCFF">40 cards · Medium</span></div>
+<dc-import name="Mascot" size="80" hint-size="80px,80px"></dc-import>
+</div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="sb"><b style="font-size: 15px">Your progress</b><span class="sm" style="font-weight: 700">Last studied 2h ago</span></div>
+<div style="display: flex; height: 12px; border-radius: 12px; overflow: hidden; gap: 3px"><div style="width: 45%; background: #157A53"></div><div style="width: 30%; background: #F5A524"></div><div style="width: 25%; background: #E2D8FB"></div></div>
+<div class="sb"><div class="r" style="gap: 6px"><span class="dotk" style="background: #157A53"></span><span class="sm"><b style="color: #1F1147">18</b> known</span></div><div class="r" style="gap: 6px"><span class="dotk" style="background: #F5A524"></span><span class="sm"><b style="color: #1F1147">12</b> learning</span></div><div class="r" style="gap: 6px"><span class="dotk" style="background: #E2D8FB"></span><span class="sm"><b style="color: #1F1147">10</b> new</span></div></div>
+</div>
+<div class="r" style="gap: 10px"><button class="btn">Study all 40</button><button class="btn2">Unknown only · 22</button></div>
+<div class="r" style="gap: 8px"><span class="chip on">Shuffle</span><span class="chip">Term first</span><span class="chip">Definition first</span></div>
+<div class="sb"><p class="lbl">Cards</p><a href="#" style="font-size: 13px">Edit deck</a></div>
+<div class="card" style="padding: 0 16px">
+<div class="fc" style="border-top: 0"><b style="font-size: 14px">Where does the Krebs cycle take place?</b><span class="sm">In the mitochondrial matrix.</span></div>
+<div class="fc"><b style="font-size: 14px">What molecule enters the cycle from pyruvate?</b><span class="sm">Acetyl-CoA (2 carbons).</span></div>
+<div class="fc"><b style="font-size: 14px">Products of one turn?</b><span class="sm">3 NADH, 1 FADH₂, 1 ATP (GTP), 2 CO₂.</span></div>
+</div>
+</div></div></div></div>
+
+<div class="col"><p class="cpt">24 · Flashcard study mode</p>
+<div class="ph"><div class="sc" style="background: linear-gradient(180deg,#E4D6FF 0%,#F6F1FF 50%,#FFFFFF 100%)"><div class="isl"></div><div class="bd" style="padding-bottom: 34px; gap: 18px">
+<div class="sb"><button class="ib" aria-label="Exit study"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button><b style="font-size: 15px">19 / 40</b><button class="ib" aria-label="Shuffle"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg></button></div>
+<div class="bar" style="flex: none"><div style="width: 47%; height: 100%; border-radius: 8px; background: #3D1A9E"></div></div>
+<div class="sb"><span class="r" style="gap: 6px; font-size: 13px; font-weight: 800; color: #9A5B00"><span class="dotk" style="background: #F5A524"></span>Still learning · 7</span><span class="r" style="gap: 6px; font-size: 13px; font-weight: 800; color: #0F4F36">Known · 11<span class="dotk" style="background: #157A53"></span></span></div>
+<div style="position: relative; flex: 1">
+<div style="position: absolute; left: 22px; right: 22px; top: 18px; bottom: -14px; border-radius: 32px; background: #fff; opacity: .55"></div>
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 32px; background: #fff; border: 1px solid #EEE7FF; box-shadow: 0 20px 40px rgba(74,31,184,.14); padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div class="sb"><span class="ty" style="background: #F1EBFF; color: #3D1A9E">ANSWER</span><span class="sm">Tap to flip back</span></div>
+<p class="sm" style="margin: 0; font-size: 14px; font-weight: 600">What is the net ATP yield of glycolysis per glucose molecule?</p>
+<div style="height: 1px; background: #F0EAFF"></div>
+<div style="font: 800 30px/1.2 'Plus Jakarta Sans', sans-serif; color: #2B1270">2 ATP</div>
+<p class="p" style="font-size: 15px">4 ATP are produced but 2 are invested in the first steps. Glycolysis also produces 2 NADH.</p>
+<div style="flex: 1"></div>
+<div class="r" style="gap: 8px; background: #FFF7E0; border-radius: 16px; padding: 10px 12px"><svg class="i" style="color: #9A5B00; width: 18px; height: 18px" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg><span style="font-size: 12px; color: #6B4600; font-weight: 600">Memory tip: "Spend 2, earn 4."</span></div>
+</div>
+</div>
+<div class="r" style="gap: 12px; margin-top: 10px">
+<button class="btn2" style="height: 60px; color: #9A5B00; border-color: #F7D9A6; background: #FFF7E8"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Still learning</button>
+<button class="btn" style="height: 60px; background: #157A53"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Know it</button>
+</div>
+</div></div></div></div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1936,"height":1110}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

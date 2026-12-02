@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoodley web · Planner and progress</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.app{display:flex;flex-wrap:wrap;min-height:100vh;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1F1147;background:#F8F5FF}
+.side{flex:1 1 240px;background:#EFE8FF;border-right:1px solid #E4DAFF}
+.main{flex:999 1 560px;min-width:0;padding:24px clamp(16px,3vw,32px) 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px}
+.sm{font-size:13px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(74,31,184,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:0;font:700 14px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;white-space:nowrap}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 14px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;white-space:nowrap}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:40px;height:40px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wk{overflow-x:auto}
+.wg{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:10px;min-width:820px}
+.dh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:16px;font-size:12px;font-weight:800;color:#5F5880}
+.dh b{font-size:20px;color:#1F1147}
+.dh.t{background:#3D1A9E;color:#D9CCFF}
+.dh.t b{color:#fff}
+.day{display:flex;flex-direction:column;gap:8px;min-height:250px}
+.s{border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.s b{font-size:13px}
+.ex{border:2px dashed currentColor;font-weight:800}
+.dn{opacity:.6;text-decoration:line-through}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.big{font:800 28px/1.15 'Plus Jakarta Sans',sans-serif;color:#2B1270}
+.bar{height:8px;border-radius:8px;background:#EDE6FF;overflow:hidden}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:stretch}
+</style>
+</helmet>
+<div class="app">
+<div class="side"><dc-import name="WebSidebar" active="planner" hint-size="100%,1000px"></dc-import></div>
+<main class="main">
+<div class="sb">
+<div><h1 style="font: 800 30px/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -.025em; margin: 0; color: #2B1270">Study plan</h1><p class="sm" style="margin: 4px 0 0; font-size: 15px">Auto-built around 4 exams · 30 min daily goal</p></div>
+<div class="r" style="gap: 8px; flex-wrap: wrap"><button class="ib" aria-label="Previous week"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button><b style="font-size: 15px">Nov 30 – Dec 6</b><button class="ib" aria-label="Next week"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button><button class="btn2">Month</button><button class="btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Re-plan</button></div>
+</div>
+<div class="card wk" style="padding: 16px">
+<div class="wg">
+<div class="dh">MON<b>30</b></div><div class="dh t">TUE<b>1</b></div><div class="dh">WED<b>2</b></div><div class="dh">THU<b>3</b></div><div class="dh">FRI<b>4</b></div><div class="dh">SAT<b>5</b></div><div class="dh">SUN<b>6</b></div>
+<div class="day"><div class="s dn" style="background: #DDF3EA; color: #0F4F36"><b>Glycolysis cards</b>Bio · 15m</div><div class="s dn" style="background: #F9E1EE; color: #6E1D45"><b>Lesson part 1</b>Psych · 20m</div></div>
+<div class="day"><div class="s dn" style="background: #DDF3EA; color: #0F4F36"><b>Krebs flashcards</b>Bio · 15m</div><div class="s dn" style="background: #E1EBFD; color: #163E86"><b>Derivatives quiz</b>Calc · 10m</div><div class="s" style="background: #E1EBFD; color: #163E86; box-shadow: 0 0 0 2px #3D1A9E"><b>Written test · Limits</b>Calc · 20m · 5 PM</div><div class="s" style="background: #F9E1EE; color: #6E1D45"><b>Working memory</b>Psych · 20m</div></div>
+<div class="day"><div class="s" style="background: #E1EBFD; color: #163E86"><b>Chain rule drill</b>Calc · 25m</div><div class="s" style="background: #DDF3EA; color: #0F4F36"><b>ETC podcast</b>Bio · 10m</div></div>
+<div class="day"><div class="s" style="background: #E1EBFD; color: #163E86"><b>Related rates quiz</b>Calc · 20m</div><div class="s" style="background: #FFE9DC; color: #7A2E1B"><b>WWI notes review</b>History · 15m</div></div>
+<div class="day"><div class="s" style="background: #DDF3EA; color: #0F4F36"><b>Written test · ETC</b>Bio · 20m</div><div class="s" style="background: #F9E1EE; color: #6E1D45"><b>Memory flashcards</b>Psych · 15m</div></div>
+<div class="day"><div class="s" style="background: #E1EBFD; color: #163E86"><b>Full mock exam</b>Calc · 60m</div></div>
+<div class="day"><div class="s" style="background: #F1EBFF; color: #3D1A9E"><b>Rest day</b>Light review only</div></div>
+</div>
+<div class="r" style="gap: 16px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; font-weight: 700; color: #5F5880"><span class="r" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 4px; background: #2560CC"></span>Calculus I · final Dec 10</span><span class="r" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 4px; background: #157A53"></span>Biology 101 · Dec 14</span><span class="r" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 4px; background: #B0306F"></span>Psychology · Dec 17</span><span class="r" style="gap: 6px"><span style="width: 10px; height: 10px; border-radius: 4px; background: #B8452B"></span>History · Dec 19</span></div>
+</div>
+<h2 style="font: 800 22px/1.2 'Plus Jakarta Sans', sans-serif; margin: 4px 0 0; color: #2B1270">Progress</h2>
+<div class="stats">
+<div class="card" style="background: #3D1A9E; border-color: #3D1A9E; color: #fff; display: flex; align-items: center; gap: 14px"><svg class="i" style="width: 40px; height: 40px; color: #F5B81C; fill: #F5B81C" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"></path></svg><div><div style="font: 800 28px/1.1 'Plus Jakarta Sans', sans-serif">12 days</div><span style="font-size: 13px; color: #D9CCFF">Study streak · best 19</span></div></div>
+<div class="card"><div class="big">6h 40m</div><span class="sm">Studied this week · +1h 10m</span></div>
+<div class="card"><div class="big">86%</div><span class="sm">Avg quiz score · last 10</span></div>
+<div class="card"><div class="big">312</div><span class="sm">Cards reviewed this week</span></div>
+</div>
+<div class="cols">
+<div class="card" style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="sb"><b style="font-size: 16px">Quiz &amp; test scores over time</b><span class="sm" style="font-weight: 700">Oct – Dec</span></div>
+<svg viewBox="0 0 600 170" width="100%" height="170" role="img" aria-label="Quiz scores rose from 62% to 86% and written test scores from 55% to 74% over eight weeks">
+<path d="M30 20H600M30 75H600M30 130H600" stroke="#F0EAFF" stroke-width="1"></path>
+<text x="0" y="24" font-size="11" fill="#5F5880" font-family="Plus Jakarta Sans">100</text><text x="6" y="79" font-size="11" fill="#5F5880" font-family="Plus Jakarta Sans">75</text><text x="6" y="134" font-size="11" fill="#5F5880" font-family="Plus Jakarta Sans">50</text>
+<polyline points="40,103 120,92 200,96 280,72 360,64 440,58 520,50 590,46" fill="none" stroke="#3D1A9E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<polyline points="40,119 120,112 200,100 280,104 360,92 440,86 520,82 590,77" fill="none" stroke="#F5A524" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"></polyline>
+<circle cx="590" cy="46" r="6" fill="#3D1A9E"></circle><circle cx="590" cy="77" r="6" fill="#F5A524"></circle>
+</svg>
+<div class="r" style="gap: 18px; font-size: 12px; font-weight: 700; color: #5F5880"><span class="r" style="gap: 6px"><span style="width: 16px; height: 3px; background: #3D1A9E"></span>Quizzes 86%</span><span class="r" style="gap: 6px"><span style="width: 16px; height: 3px; background: #F5A524"></span>Written tests 74%</span></div>
+</div>
+<div class="card" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 16px">Mastery by course</b>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="sb sm" style="font-weight: 700; color: #1F1147"><span>Calculus I</span><span>72%</span></div><div class="bar"><div style="width: 72%; height: 100%; background: #2560CC"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="sb sm" style="font-weight: 700; color: #1F1147"><span>Biology 101</span><span>64%</span></div><div class="bar"><div style="width: 64%; height: 100%; background: #157A53"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="sb sm" style="font-weight: 700; color: #1F1147"><span>Intro to Psychology</span><span>48%</span></div><div class="bar"><div style="width: 48%; height: 100%; background: #B0306F"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div class="sb sm" style="font-weight: 700; color: #1F1147"><span>World History</span><span>35%</span></div><div class="bar"><div style="width: 35%; height: 100%; background: #B8452B"></div></div></div>
+<div class="r" style="gap: 10px; margin-top: 4px"><dc-import name="Mascot" size="44" hint-size="44px,44px"></dc-import><span class="sm" style="line-height: 1.5">Weakest topic: <b style="color: #1F1147">Electron transport chain</b>. Added to Friday.</span></div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

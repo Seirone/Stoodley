@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stoodley web · Practice quiz</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#4A1FB8;text-decoration:none;font-weight:700}a:hover{color:#2B1270}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:999px;border:1px solid #EEE7FF;background:#fff;display:flex;align-items:center;justify-content:center;color:#2B1270;flex:none;padding:0}
+.r{display:flex;align-items:center;gap:12px}
+.sb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sm{font-size:13px;color:#5F5880}
+.card{background:#fff;border:1px solid #EEE7FF;border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(74,31,184,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;border:0;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#3D1A9E;color:#fff;white-space:nowrap}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border-radius:999px;border:1.5px solid #E2D8FB;font:700 16px 'Plus Jakarta Sans',sans-serif;background:#fff;color:#2B1270;white-space:nowrap}
+.ans{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;border-radius:20px;border:1.5px solid #EEE7FF;background:#fff;font:600 17px 'Plus Jakarta Sans',sans-serif;color:#1F1147;box-sizing:border-box}
+.lt{width:36px;height:36px;border-radius:999px;background:#F1EBFF;color:#3D1A9E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.ok{border-color:#157A53;background:#EAF7F1}
+.ok .lt{background:#157A53;color:#fff}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nav span{height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.g{background:#DDF3EA;color:#0F4F36}
+.w{background:#FDE4E4;color:#9A1F1F}
+.c{background:#3D1A9E;color:#fff}
+.e{background:#fff;border:1.5px solid #E2D8FB;color:#5F5880}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1F1147; background: linear-gradient(180deg, #EEE6FF 0, #F8F5FF 380px); padding: 24px clamp(16px, 4vw, 56px) 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div class="sb">
+<div class="r"><a href="WebCourse.dc.html" class="ib" aria-label="Quit quiz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a><div><span class="sm" style="font-weight: 700">Calculus I · Practice quiz · Medium</span><div style="font: 800 22px/1.2 'Plus Jakarta Sans', sans-serif; color: #2B1270">Derivatives &amp; chain rule</div></div></div>
+<div class="r" style="flex: 1 1 300px; max-width: 480px"><div style="flex: 1; height: 10px; border-radius: 10px; background: #fff; overflow: hidden"><div style="width: 46%; height: 100%; background: #3D1A9E; border-radius: 10px"></div></div><b style="font-size: 15px">7 / 15</b></div>
+<span class="r" style="gap: 8px; font-weight: 800; font-size: 15px; background: #fff; border: 1.5px solid #E2D8FB; border-radius: 999px; padding: 10px 16px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>06:18</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 18px; max-width: 880px">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800; color: #1D4FA8; background: #E1EBFD; padding: 6px 14px; border-radius: 999px">Question 7 · Chain rule</span>
+<h1 style="font: 800 clamp(26px, 3vw, 34px)/1.3 'Plus Jakarta Sans', sans-serif; color: #2B1270; margin: 0">What is the derivative of f(x) = sin(3x²)?</h1>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<button class="ans"><span class="lt">A</span>cos(3x²)</button>
+<button class="ans ok"><span class="lt">B</span><span style="flex: 1">6x · cos(3x²)</span><svg class="i" style="color: #157A53" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+<button class="ans"><span class="lt">C</span>3x² · cos(3x²)</button>
+<button class="ans"><span class="lt">D</span>−6x · sin(3x²)</button>
+</div>
+<div class="card" style="background: #EAF7F1; border-color: #C9EBDB; display: flex; gap: 16px; align-items: flex-start">
+<dc-import name="Mascot" size="56" hint-size="56px,56px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<b style="font-size: 18px; color: #0F4F36">Correct! Nice work.</b>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #24453A">Use the chain rule: the derivative of the outer function, cos(u), is multiplied by the derivative of the inner function u = 3x², which is 6x. So f′(x) = 6x · cos(3x²).</p>
+<span class="sm" style="font-weight: 700">Source: Lecture 10 slides, p. 8 · <a href="WebTutor.dc.html">Ask the tutor about this</a></span>
+</div>
+</div>
+<div class="sb"><button class="btn2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4M4 4h13l-2 4 2 4H4"></path></svg>Flag question</button><button class="btn">Next question<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button></div>
+</div>
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="sb"><b style="font-size: 16px">Questions</b><span class="sm" style="font-weight: 800">5 right · 1 wrong</span></div>
+<div class="nav"><span class="g">1</span><span class="g">2</span><span class="g">3</span><span class="w">4</span><span class="g">5</span><span class="g">6</span><span class="c">7</span><span class="e">8</span><span class="e">9</span><span class="e">10</span><span class="e">11</span><span class="e">12</span><span class="e">13</span><span class="e">14</span><span class="e">15</span></div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 12px">
+<b style="font-size: 16px">Live score</b>
+<div class="r"><div style="width: 84px; height: 84px; border-radius: 999px; background: conic-gradient(#3D1A9E 0 86%, #E2D8FB 86% 100%); display: flex; align-items: center; justify-content: center; flex: none"><div style="width: 66px; height: 66px; border-radius: 999px; background: #fff; display: flex; align-items: center; justify-content: center; font: 800 20px 'Plus Jakarta Sans', sans-serif; color: #2B1270">86%</div></div><span class="sm" style="line-height: 1.5">6 of 7 answered correctly. Your best on this quiz is 80%.</span></div>
+</div>
+<div class="card" style="display: flex; flex-direction: column; gap: 10px; background: #F6F2FF; border-color: #E8DEFF">
+<b style="font-size: 15px">Written test next?</b>
+<span class="sm" style="line-height: 1.5">Practise explaining answers in your own words. The AI checks what you got right and what you missed.</span>
+<a href="#" style="font-size: 14px">Create a written test</a>
+</div>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
